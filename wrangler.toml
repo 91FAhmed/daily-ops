@@ -1,0 +1,15 @@
+name = "opsquest-daily"
+pages_build_output_dir = "public"
+compatibility_date = "2026-01-01"
+
+# Optional: Uncomment after creating a free Cloudflare D1 database:
+#   npx wrangler d1 create opsquest-db
+#   npx wrangler d1 execute opsquest-db --remote --file=./deploy/cloudflare-d1-schema.sql
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "opsquest-db"
+# database_id = "YOUR_D1_DATABASE_ID"
+#
+# Optional: Add Google Sign-In Client ID as a Cloudflare secret:
+#   npx wrangler pages secret put GOOGLE_CLIENT_ID

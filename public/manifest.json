@@ -1,0 +1,17 @@
+{
+  "name": "OpsQuest — Daily Cloud & Ops Prep",
+  "short_name": "OpsQuest",
+  "description": "One low-pressure daily quest toward Cloud Support, NOC, Junior DevOps, and Web Support roles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#181715",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpsQuest — One Daily Quest</title>
+  <meta name="theme-color" content="#181715" />
+  <meta name="description" content="One simple daily quest toward Cloud Support, NOC, Junior DevOps, and Web Support roles." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("opsquest_theme_v1");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+        if (localStorage.getItem("opsquest_has_user") === "1") document.documentElement.classList.add("oq-has-user");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal 4-tab header — zero clutter -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brand-btn" type="button" aria-label="Go to Learn path">
+        <img src="/icon.svg" alt="" class="brand-icon" />
+        <span class="brand-name">OpsQuest</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="learn" type="button">Learn</button>
+        <button class="nav-btn" data-tab="practice" type="button">Practice</button>
+        <button class="nav-btn" data-tab="projects" type="button">Projects</button>
+        <button class="nav-btn" data-tab="you" type="button">You</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <button class="stat-chip stat-streak" id="topbar-streak-btn" type="button" title="Daily streak — click to view calendar">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 7 6 12a6 6 0 1 1-12 0c0-3 1.5-5.5 3.2-7-.2 2 .8 3 1.8 3C11.5 7 11.4 4.5 12 2Z"/></svg>
+          <strong id="topbar-streak">0</strong>
+        </button>
+
+        <div class="stat-chip stat-xp" title="Total XP">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          <strong id="topbar-xp">0</strong>
+        </div>
+
+        <button class="stat-avatar" id="topbar-account-btn" type="button" title="Account &amp; settings">
+          <span id="topbar-avatar">?</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-content" class="content" aria-live="polite">
+    <div class="loading-card">Loading OpsQuest…</div>
+  </main>
+
+  <!-- Mobile Bottom Nav (4 crisp tabs) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-btn active" data-tab="learn" type="button">Learn</button>
+    <button class="nav-btn" data-tab="practice" type="button">Practice</button>
+    <button class="nav-btn" data-tab="projects" type="button">Projects</button>
+    <button class="nav-btn" data-tab="you" type="button">You</button>
+  </nav>
+
+  <!-- Full-Screen Focused Lesson / Quiz Player (Duolingo-style) -->
+  <section id="player-screen" class="player hidden" role="dialog" aria-modal="true" aria-label="Daily quest player">
+    <header class="player-top">
+      <button class="icon-btn" id="player-close" type="button" aria-label="Exit quest">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="player-progress-wrap" aria-hidden="true">
+        <div class="player-progress-fill" id="player-progress-fill"></div>
+      </div>
+      <div class="player-top-meta" id="player-top-meta"></div>
+    </header>
+
+    <div class="player-stage">
+      <div class="player-inner" id="player-body"></div>
+    </div>
+
+    <footer class="player-footer" id="player-footer">
+      <div class="player-footer-inner" id="player-footer-inner"></div>
+    </footer>
+  </section>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

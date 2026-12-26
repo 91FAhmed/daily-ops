@@ -1,0 +1,6 @@
+[Unit]
+Description=OpsQuest daily streak desktop reminder
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env python3 __PROJECT_DIR__/scripts/remind.py
