@@ -1,0 +1,291 @@
+[
+  {
+    "id": "les-cs-1",
+    "trackId": "cloud-support",
+    "week": 1,
+    "title": "Tracing a 502 Bad Gateway in 5 Commands",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Separate DNS, TCP, TLS, proxy, and upstream app issues without guessing.",
+    "points": [
+      "Check DNS resolution first with `dig +short api.example.com` so you know which IP you hit.",
+      "Inspect full TLS + HTTP headers via `curl -svI https://api.example.com/health`.",
+      "Verify the app actually listens on the expected port with `ss -tulpn`.",
+      "Check upstream logs (`journalctl -u app -n 50` or ECS task events) for crashes or bad responses."
+    ],
+    "checkQuestion": "If `curl -sS localhost:8000/health` returns 200 inside the host, but the load balancer returns 502, what is the next highest-probability check?",
+    "checkOptions": [
+      "Bind address (127.0.0.1 vs 0.0.0.0), Security Group, or reverse-proxy upstream port",
+      "Buy a larger CPU instance immediately",
+      "Flush browser cookies"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "An app bound only to 127.0.0.1 or blocked by a Security Group/mismatched proxy port works locally while failing load-balancer forwarding.",
+    "docLabel": "AWS ALB HTTP 502 Troubleshooting",
+    "docUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+  },
+  {
+    "id": "les-cs-2",
+    "trackId": "cloud-support",
+    "week": 2,
+    "title": "Security Groups vs. NACLs on AWS",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Memorize the stateful vs. stateless rule difference that traps junior support engineers.",
+    "points": [
+      "Security Groups act at the ENI/instance level, are **stateful** (return traffic allowed automatically), and only support Allow rules.",
+      "NACLs act at the subnet boundary, are **stateless** (you must allow both inbound AND ephemeral outbound ports 1024–65535), and support Allow + Deny.",
+      "Always evaluate NACLs first when traffic enters/leaves a subnet, then the Security Group."
+    ],
+    "checkQuestion": "An EC2 app can send a query to RDS on 3306, but the reply packet appears blocked at the subnet edge. Which firewall rule is most likely missing?",
+    "checkOptions": [
+      "Outbound ephemeral port rule on the NACL",
+      "SSH port 22 on the ALB Security Group",
+      "S3 bucket versioning"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Because NACLs are stateless, blocking return traffic on ephemeral ports breaks connections even when port 3306 is allowed.",
+    "docLabel": "AWS VPC Security Groups vs. NACLs",
+    "docUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+    "id": "les-cs-3",
+    "trackId": "cloud-support",
+    "week": 3,
+    "title": "Fast Linux Triage with systemctl & journalctl",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Go from 'service down' alert to root cause in under 60 seconds.",
+    "points": [
+      "`systemctl --failed` shows every unit currently in a failed state.",
+      "`journalctl -u myservice --since '15 min ago' -p err` filters straight to recent errors.",
+      "Pair disk checks (`df -h` and `df -i` for inodes!) when writes fail despite free gigabytes."
+    ],
+    "checkQuestion": "A service reports 'No space left on device' even though `df -h` shows only 48% used. What should you check next?",
+    "checkOptions": [
+      "`df -i` to inspect inode exhaustion",
+      "`dig` for DNS TTL",
+      "`top` for swap percentage"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Millions of tiny log or temp files can exhaust 100% of a filesystem's inodes before disk bytes fill up.",
+    "docLabel": "systemd journalctl Reference",
+    "docUrl": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+  },
+  {
+    "id": "les-noc-1",
+    "trackId": "noc",
+    "week": 1,
+    "title": "Avoiding Alert Fatigue: Flapping & Deduplication",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Turn noisy single-blip alarms into actionable pages.",
+    "points": [
+      "Use `for: 2m` or consecutive failure thresholds (e.g., 3 failures) before firing a page.",
+      "Group related alerts by cluster/AZ so one router drop creates 1 parent incident, not 50 pages.",
+      "Deduplicate repeated webhook events inside a cooldown window while still tracking total count."
+    ],
+    "checkQuestion": "Why do Prometheus alert rules commonly include a `for:` duration?",
+    "checkOptions": [
+      "To suppress transient spikes until a condition persists long enough to matter",
+      "To delete old logs automatically",
+      "To encrypt metrics in transit"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "`for:` ensures Prometheus waits until the rule stays firing across that window before escalating to Alertmanager.",
+    "docLabel": "Prometheus Alerting Rules",
+    "docUrl": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+  },
+  {
+    "id": "les-noc-2",
+    "trackId": "noc",
+    "week": 2,
+    "title": "SLA, SLO, and Error Budgets Explained",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Speak the reliability language used by NOC leads and SREs.",
+    "points": [
+      "SLI = measured indicator (e.g., % of HTTP requests < 300ms returning non-5xx).",
+      "SLO = internal target (e.g., 99.9% over 30 days → 43.2 min error budget).",
+      "SLA = external contract with penalties if breached; keep SLO tighter than SLA."
+    ],
+    "checkQuestion": "Which metric should normally be stricter (higher uptime target)?",
+    "checkOptions": [
+      "Internal SLO stricter than external SLA",
+      "External SLA stricter than internal SLO",
+      "They must never use percentages"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Setting a stricter internal SLO gives teams warning room to fix issues before breaching a customer-facing SLA.",
+    "docLabel": "Google SRE Workbook — Error Budgets",
+    "docUrl": "https://sre.google/workbook/implementing-slos/"
+  },
+  {
+    "id": "les-noc-3",
+    "trackId": "noc",
+    "week": 3,
+    "title": "Writing a Clean Shift Handover",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Make sure the next engineer picks up an incident with zero lost context.",
+    "points": [
+      "State active incidents with Severity, Ticket ID, Owner, and Current Status.",
+      "List actions already tried (so the incoming shift doesn't repeat them).",
+      "Name the exact next checkpoint time and escalation contact."
+    ],
+    "checkQuestion": "What is the most costly omission in a NOC shift handover?",
+    "checkOptions": [
+      "Leaving out actions already attempted and the next escalation checkpoint",
+      "Not attaching a motivational quote",
+      "Using 24-hour UTC timestamps"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Without prior steps and an owner/checkpoint, the next shift wastes precious MTTR repeating diagnostics.",
+    "docLabel": "Atlassian Incident Management Handbook",
+    "docUrl": "https://www.atlassian.com/incident-management/handbook"
+  },
+  {
+    "id": "les-do-1",
+    "trackId": "devops",
+    "week": 1,
+    "title": "Writing Safer, Idempotent Bash Scripts",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Four lines at the top of a script prevent silent catastrophic bugs.",
+    "points": [
+      "Start scripts with `set -euo pipefail` so errors, unset vars, and pipe failures stop execution.",
+      "Quote every variable expansion (`\"$var\"`) to avoid word-splitting bugs.",
+      "Use `mkdir -p`, check existence before appending, and support a `--dry-run` flag."
+    ],
+    "checkQuestion": "What does `-u` enable in `set -euo pipefail`?",
+    "checkOptions": [
+      "Fails immediately when referencing an unset variable",
+      "Unlocks root permissions",
+      "Disables stdout buffering"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Catching unset variables avoids disasters like `rm -rf /$EMPTY_DIR/`.",
+    "docLabel": "GNU Bash set Builtin",
+    "docUrl": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+  },
+  {
+    "id": "les-do-2",
+    "trackId": "devops",
+    "week": 2,
+    "title": "Debugging Kubernetes CrashLoopBackOff",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Close the biggest Junior DevOps interview gap with a 3-command routine.",
+    "points": [
+      "`kubectl describe pod <name>` shows exit code, OOMKilled status, image pull errors, and events.",
+      "`kubectl logs <name> --previous` fetches stdout/stderr from the container that just crashed.",
+      "Check liveness/readiness probes and missing ConfigMap/Secret env vars before tweaking replicas."
+    ],
+    "checkQuestion": "A pod just restarted for the 4th time. Which command shows why the previous container exited?",
+    "checkOptions": [
+      "`kubectl logs <pod> --previous`",
+      "`kubectl delete namespace default`",
+      "`kubectl get nodes --wide`"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "`--previous` retrieves logs from the last terminated container instance rather than the freshly started one.",
+    "docLabel": "Kubernetes Debug Running Pods",
+    "docUrl": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+  },
+  {
+    "id": "les-do-3",
+    "trackId": "devops",
+    "week": 3,
+    "title": "Container Security Basics (Rootless & Multi-Stage)",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Build smaller, safer Podman/Docker images every time.",
+    "points": [
+      "Run processes as a non-root `USER` so container escapes don't inherit host root.",
+      "Use multi-stage builds to leave compilers and build tools out of the final image.",
+      "Pin image tags/digests instead of relying blindly on `:latest`."
+    ],
+    "checkQuestion": "Why avoid `:latest` tags in production deployments?",
+    "checkOptions": [
+      "Deployments become non-reproducible and rollbacks can silently pull different code",
+      "Podman rejects `:latest` by default",
+      "It doubles network latency"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Pinned tags or SHA digests make rollouts repeatable, auditable, and safe to roll back.",
+    "docLabel": "Docker Multi-Stage Builds",
+    "docUrl": "https://docs.docker.com/build/building/multi-stage/"
+  },
+  {
+    "id": "les-as-1",
+    "trackId": "app-support",
+    "week": 1,
+    "title": "Decoding CORS & Cache-Control Headers",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Fix the two most common modern web support tickets in minutes.",
+    "points": [
+      "CORS is enforced by the browser — check `OPTIONS` preflight status and `Access-Control-Allow-Origin`.",
+      "Never return `Access-Control-Allow-Origin: *` alongside `Access-Control-Allow-Credentials: true`.",
+      "Confirm CDN edge behavior using `Cache-Control`, `Age`, and `CF-Cache-Status` (HIT/MISS/BYPASS)."
+    ],
+    "checkQuestion": "A request succeeds in `curl` but fails in Chrome with a CORS error. Why?",
+    "checkOptions": [
+      "CORS is enforced by browsers, not by curl",
+      "curl uses HTTP/3 only",
+      "DNS only works in Chrome"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Non-browser HTTP clients ignore CORS headers; browsers enforce preflight and allow-origin checks.",
+    "docLabel": "MDN CORS Guide",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  },
+  {
+    "id": "les-as-2",
+    "trackId": "app-support",
+    "week": 2,
+    "title": "Spotting Slow SQL Queries Fast",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Separate missing-index issues from lock contention and huge payloads.",
+    "points": [
+      "Run `EXPLAIN` / `EXPLAIN QUERY PLAN` to spot full-table scans on large tables.",
+      "Avoid `SELECT *` when endpoints only need 3 columns.",
+      "Watch for N+1 queries (1 query for orders + 1 query per order line item)."
+    ],
+    "checkQuestion": "What does seeing `type: ALL` (MySQL) or `SCAN` (SQLite) in a query plan on a 2M-row table usually signal?",
+    "checkOptions": [
+      "A full table scan — likely a missing index on the WHERE/JOIN column",
+      "A TLS certificate mismatch",
+      "A browser cache miss"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Full table scans read every row on disk/memory; adding the right index turns O(N) lookups into O(log N).",
+    "docLabel": "SQLite EXPLAIN QUERY PLAN",
+    "docUrl": "https://www.sqlite.org/eqp.html"
+  },
+  {
+    "id": "les-as-3",
+    "trackId": "app-support",
+    "week": 3,
+    "title": "Building a Repro Pack Engineers Love",
+    "minutes": 3,
+    "xp": 25,
+    "summary": "Cut back-and-forth ticket ping-pong in half.",
+    "points": [
+      "Include exact steps to reproduce, expected vs. actual output, and timestamp + timezone (UTC).",
+      "Attach a sanitized `curl` command (strip tokens/cookies!), HTTP status, and request/correlation ID.",
+      "Note scope: single user, one region, or all users?"
+    ],
+    "checkQuestion": "What should you always strip before pasting a `curl` command into a shared support ticket?",
+    "checkOptions": [
+      "Authorization tokens, API keys, and session cookies",
+      "The HTTP method (GET/POST)",
+      "The endpoint path"
+    ],
+    "checkAnswer": 0,
+    "checkExplanation": "Sanitizing secrets prevents credential leakage while preserving everything engineers need to replay the bug.",
+    "docLabel": "MDN HTTP Overview",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+  }
+]

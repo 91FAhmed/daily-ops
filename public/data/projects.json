@@ -1,0 +1,551 @@
+[
+  {
+    "id": "cs-w1",
+    "trackId": "cloud-support",
+    "type": "weekly",
+    "week": 1,
+    "language": "Bash",
+    "difficulty": "Easy",
+    "estimatedHours": 3,
+    "xp": 120,
+    "title": "DNS, Port & TLS Triage CLI",
+    "summary": "Build a reusable `net-triage.sh` script that tests DNS resolution, TCP reachability, TLS expiry, and HTTP status for a list of hosts.",
+    "goal": "Replace ad-hoc debugging with one repeatable command that exits non-zero on failure and prints clear remediation hints.",
+    "deliverables": [
+      "Accept a host/URL or file of endpoints as CLI argument with `set -euo pipefail`",
+      "Print DNS IP (`dig +short`), TCP port check, TLS expiry days (`openssl s_client`), and HTTP code + latency (`curl -w`)",
+      "Support `--json` output mode so another script can consume the results",
+      "Return exit code 0 when healthy, 2 on warning (TLS < 14 days), and 1 on failure"
+    ],
+    "hints": [
+      "Use `curl -sS -o /dev/null -w '%{http_code} %{time_total}' --max-time 5 \"$url\"`.",
+      "Guard missing commands (`command -v dig`) with friendly error messages."
+    ],
+    "verificationCmds": [
+      "bash -n net-triage.sh",
+      "./net-triage.sh https://example.com --json"
+    ],
+    "resumeBullet": "Built a Bash network triage CLI automating DNS, TCP, TLS expiry, and HTTP latency checks with structured JSON output and CI-safe exit codes."
+  },
+  {
+    "id": "cs-w2",
+    "trackId": "cloud-support",
+    "type": "weekly",
+    "week": 2,
+    "language": "Python",
+    "difficulty": "Easy",
+    "estimatedHours": 4,
+    "xp": 140,
+    "title": "ALB & Nginx 5xx Log Analyzer",
+    "summary": "Write a Python CLI that parses Nginx/ALB-style access logs, flags 5xx bursts, and surfaces the slowest or most-failing routes.",
+    "goal": "Practice reading real production log shapes and producing concise triage summaries fast.",
+    "deliverables": [
+      "Include a sample access log fixture (~500 lines with 200, 404, 502, 504 spikes)",
+      "Stream lines safely (do not load entire multi-GB log into memory) using regex/stdlib only",
+      "Summarize status code counts, top 5 failing endpoints, and p95 latency per path",
+      "Flag any 1-minute bucket where 5xx error rate exceeds a configurable `--threshold` (default 5%)"
+    ],
+    "hints": [
+      "Use `collections.Counter` and `collections.defaultdict(list)` for clean aggregation.",
+      "Emit a Markdown summary option so you can paste findings right into a ticket."
+    ],
+    "verificationCmds": [
+      "python3 -m py_compile log_analyzer.py",
+      "python3 log_analyzer.py sample.log --threshold 5"
+    ],
+    "resumeBullet": "Developed a streaming Python access-log analyzer detecting 5xx error spikes, top failing routes, and p95 latency regressions from ALB/Nginx logs."
+  },
+  {
+    "id": "cs-w3",
+    "trackId": "cloud-support",
+    "type": "weekly",
+    "week": 3,
+    "language": "Bash",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 150,
+    "title": "Host Health & Safe Disk Guard",
+    "summary": "Create a Linux host inspector checking `systemctl` failures, disk & inode usage, memory pressure, and recent `journalctl` errors.",
+    "goal": "Upgrade your disk-cleanup instinct into a safe, dry-run-first operational tool.",
+    "deliverables": [
+      "Report failed systemd units, disk usage (`df -h`), inode usage (`df -i`), and top 5 largest log dirs",
+      "Include `--dry-run` (default) vs `--apply` flag for cleaning temp/old logs safely",
+      "Capture last 20 priority-err entries from `journalctl` into a timestamped diagnostic bundle",
+      "Add a concise unit test fixture or mock directory mode so cleanup logic is verifiable without root"
+    ],
+    "hints": [
+      "Never run `rm -rf` on an unquoted variable — validate the target directory prefix explicitly.",
+      "Use `mktemp -d` for assembling the diagnostic tarball."
+    ],
+    "verificationCmds": [
+      "bash -n host_guard.sh",
+      "./host_guard.sh --dry-run"
+    ],
+    "resumeBullet": "Created a dry-run-safe Bash host diagnostic script auditing systemd failures, disk/inode saturation, and journald errors into timestamped support bundles."
+  },
+  {
+    "id": "cs-w4",
+    "trackId": "cloud-support",
+    "type": "weekly",
+    "week": 4,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 160,
+    "title": "Incident RCA & Runbook Generator",
+    "summary": "Convert CloudWatch/SNS-style alert JSON payloads into blameless Markdown Root Cause Analysis (RCA) docs with MTTR math.",
+    "goal": "Standardize how you communicate outages — a core AWS Cloud Support Associate skill.",
+    "deliverables": [
+      "Parse a list of mock incident JSON events (start, acknowledged, mitigated, resolved)",
+      "Compute MTTA, MTTR, and total customer-impact duration automatically",
+      "Render a blameless RCA Markdown file with timeline, root cause placeholder, customer impact, and action items",
+      "Output a JSONL index tracking incidents across weeks"
+    ],
+    "hints": [
+      "Use Python `datetime.fromisoformat()` (handle trailing `Z` cleanly with `.replace('Z', '+00:00')`).",
+      "Include unit tests checking timezone math and missing-timestamp edge cases."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 rca_gen.py events.json --out reports/"
+    ],
+    "resumeBullet": "Automated blameless RCA report generation and MTTA/MTTR calculation from CloudWatch/SNS-style JSON events using Python."
+  },
+  {
+    "id": "cs-capstone",
+    "trackId": "cloud-support",
+    "type": "capstone",
+    "week": 5,
+    "language": "Python + Bash",
+    "difficulty": "Capstone",
+    "estimatedHours": 12,
+    "xp": 450,
+    "title": "Cloud Support Diagnostic Suite & Broken-Lab Simulator",
+    "summary": "Consolidate all 4 weekly tools into one CLI (`cs-diag`) paired with 3 reproducible broken-service scenarios (bad DNS/port, 502 spike, disk fill) you diagnose and auto-report.",
+    "goal": "Ship a flagship GitHub portfolio project proving end-to-end Cloud Support readiness.",
+    "sourceWeeks": ["cs-w1", "cs-w2", "cs-w3", "cs-w4"],
+    "deliverables": [
+      "Unify Week 1 (`net-triage`), Week 2 (`log-analyze`), Week 3 (`host-guard`), and Week 4 (`rca-gen`) under one clean CLI/Makefile",
+      "Add 3 scripted fault scenarios runnable locally or in Podman (502 upstream down, high-latency spike, simulated disk saturation)",
+      "Run the full suite against each fault and commit real sample output + generated RCAs in `docs/`",
+      "Add an architecture diagram (ASCII or Mermaid) and a crisp README with measured triage times"
+    ],
+    "hints": [
+      "Keep each weekly script importable/callable via clean JSON contracts rather than rewriting them from scratch.",
+      "Record a 60-second terminal demo GIF or paste real output in the README so recruiters immediately see proof."
+    ],
+    "verificationCmds": [
+      "make test",
+      "./cs-diag run-scenario 502-upstream --report out/"
+    ],
+    "resumeBullet": "Engineered an end-to-end Cloud Support diagnostic suite unifying Bash/Python network triage, log anomaly detection, host checks, and automated RCA reporting across 3 simulated outage labs."
+  },
+  {
+    "id": "noc-w1",
+    "trackId": "noc",
+    "type": "weekly",
+    "week": 1,
+    "language": "Bash",
+    "difficulty": "Easy",
+    "estimatedHours": 3,
+    "xp": 120,
+    "title": "HTTP Uptime & Latency Poller",
+    "summary": "Poll a watchlist of endpoints on an interval, log CSV/JSONL metrics, and catch timeouts cleanly.",
+    "goal": "Build the ingestion layer every NOC dashboard depends on.",
+    "deliverables": [
+      "Read target URLs and expected HTTP codes from a config file",
+      "Record timestamp (UTC), URL, status code, DNS time, TTFB, and total latency to JSONL",
+      "Track consecutive failures per target in a state file",
+      "Support `--once` flag for cron/systemd timer execution"
+    ],
+    "hints": [
+      "Use `curl -o /dev/null -sS -w` for `time_namelookup`, `time_starttransfer`, and `time_total`."
+    ],
+    "verificationCmds": [
+      "bash -n poller.sh",
+      "./poller.sh --once targets.txt"
+    ],
+    "resumeBullet": "Built a Bash uptime poller capturing UTC HTTP status, DNS timing, TTFB, and consecutive failure counts in JSONL."
+  },
+  {
+    "id": "noc-w2",
+    "trackId": "noc",
+    "type": "weekly",
+    "week": 2,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 140,
+    "title": "Alert Deduplicator & Flap Detector",
+    "summary": "Read alert events from JSONL and suppress duplicate pages or rapid UP/DOWN flapping.",
+    "goal": "Solve real NOC alert fatigue using state machines and cooldown windows.",
+    "deliverables": [
+      "Group identical alerts by `(service, check)` inside a configurable cooldown window",
+      "Detect flapping if a target flips state ≥ 3 times within 10 minutes",
+      "Emit `PAGE`, `SUPPRESSED`, or `FLAPPING` decisions with reasons",
+      "Include automated tests with synthetic alert storms"
+    ],
+    "hints": [
+      "Store transition timestamps inside a `collections.deque` per target."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 dedup.py storm_events.jsonl"
+    ],
+    "resumeBullet": "Implemented a Python alert deduplication and flap-detection engine suppressing alert storms using cooldown windows and state-transition tracking."
+  },
+  {
+    "id": "noc-w3",
+    "trackId": "noc",
+    "type": "weekly",
+    "week": 3,
+    "language": "Bash",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 150,
+    "title": "Escalation Watchdog & Webhook Notifier",
+    "summary": "Escalate unacknowledged incidents from Tier-1 warning to Tier-2 critical after a timer expires.",
+    "goal": "Practice reliable alerting with retry logic and systemd timer scheduling.",
+    "deliverables": [
+      "Check open incident files older than N minutes without an `ack` marker",
+      "Send a JSON webhook payload (supports dry-run / local test receiver) with exponential backoff",
+      "Provide an `ack.sh <incident-id>` helper script to silence further escalations",
+      "Include sample `.service` and `.timer` unit files"
+    ],
+    "hints": [
+      "Use `curl --retry 3 --retry-delay 2 --fail` or explicit backoff loop."
+    ],
+    "verificationCmds": [
+      "bash -n watchdog.sh ack.sh",
+      "./watchdog.sh --dry-run"
+    ],
+    "resumeBullet": "Created a systemd-scheduled Bash escalation watchdog with acknowledgment tracking and retry-backed webhook notifications."
+  },
+  {
+    "id": "noc-w4",
+    "trackId": "noc",
+    "type": "weekly",
+    "week": 4,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 160,
+    "title": "SLA Error Budget & Shift Handover Report",
+    "summary": "Calculate 99.9% SLA burn rate from uptime logs and emit a crisp shift handover Markdown digest.",
+    "goal": "Communicate uptime status and open risks like a seasoned NOC engineer.",
+    "deliverables": [
+      "Compute observed availability %, remaining error budget in minutes, and burn rate",
+      "List open/flapping incidents, actions tried, and next escalation time",
+      "Export both Markdown handover report and JSON summary",
+      "Verify edge case of 100% uptime and breached SLA (>43.2 min down in 30 days)"
+    ],
+    "hints": [
+      "Clearly label all timestamps in UTC."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 handover.py --sla 99.9 metrics.jsonl"
+    ],
+    "resumeBullet": "Built a Python SLA error-budget calculator and automated Markdown shift-handover generator from JSONL telemetry."
+  },
+  {
+    "id": "noc-capstone",
+    "trackId": "noc",
+    "type": "capstone",
+    "week": 5,
+    "language": "Python + Bash",
+    "difficulty": "Capstone",
+    "estimatedHours": 12,
+    "xp": 450,
+    "title": "Mini-NOC Command Pipeline & Shift Ops Toolkit",
+    "summary": "Link polling, flap suppression, escalation alerts, and SLA handover reports into one runnable local NOC simulation.",
+    "goal": "Demonstrate production-grade monitoring discipline from raw probe to executive shift report.",
+    "sourceWeeks": ["noc-w1", "noc-w2", "noc-w3", "noc-w4"],
+    "deliverables": [
+      "Wire W1 poller → W2 dedup/flap detector → W3 escalation watchdog → W4 handover generator",
+      "Include a local mock HTTP target that toggles healthy/500/slow modes to trigger real alerts",
+      "Store live incident state cleanly in SQLite or JSONL with an `ack` workflow",
+      "Document SLA math, architecture diagram, and sample shift handover report in README"
+    ],
+    "hints": [
+      "Use a single `config.json` defining targets, SLA target, cooldown window, and escalation TTL."
+    ],
+    "verificationCmds": [
+      "make test",
+      "python3 noc_ctl.py status"
+    ],
+    "resumeBullet": "Delivered an end-to-end Mini-NOC toolkit combining latency probing, alert deduplication, flap suppression, escalation webhooks, and automated SLA shift handovers."
+  },
+  {
+    "id": "do-w1",
+    "trackId": "devops",
+    "type": "weekly",
+    "week": 1,
+    "language": "Bash",
+    "difficulty": "Easy",
+    "estimatedHours": 3,
+    "xp": 120,
+    "title": "Idempotent Workstation Bootstrapper",
+    "summary": "Script repeatable dev/ops environment checks and installs with `--dry-run` and safe idempotency.",
+    "goal": "Prove you can run a setup script twice without breaking configs or duplicating lines.",
+    "deliverables": [
+      "Detect OS/package manager and check required tools (git, python3, podman/docker, curl, jq)",
+      "Support `--dry-run` printing every planned change before touching the filesystem",
+      "Ensure repeated runs produce zero duplicate config entries (verify with a second run!)",
+      "Print a clean PASS/MISSING summary table at exit"
+    ],
+    "hints": [
+      "Guard appends with `grep -qxF` before writing to rc files."
+    ],
+    "verificationCmds": [
+      "bash -n bootstrap.sh",
+      "./bootstrap.sh --dry-run && ./bootstrap.sh --dry-run"
+    ],
+    "resumeBullet": "Authored an idempotent Bash environment bootstrapper with dry-run previews, tool-version checks, and repeatable configuration guards."
+  },
+  {
+    "id": "do-w2",
+    "trackId": "devops",
+    "type": "weekly",
+    "week": 2,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 140,
+    "title": "Containerfile & Image Hygiene Auditor",
+    "summary": "Audit Dockerfiles/Containerfiles for `:latest` tags, root user execution, missing healthchecks, and secret leaks.",
+    "goal": "Think like a DevOps reviewer enforcing secure container defaults.",
+    "deliverables": [
+      "Flag unpinned `FROM` tags (`:latest` or no tag), missing `USER` (runs as root), and missing `HEALTHCHECK`",
+      "Warn on `ADD` of remote URLs, hardcoded `ENV` secrets, and missing `.dockerignore`",
+      "Score each file 0–100 with actionable fix snippets",
+      "Return non-zero exit code on critical findings so it plugs into GitHub Actions"
+    ],
+    "hints": [
+      "Ship one intentionally bad Containerfile and one hardened multi-stage example for tests."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 audit_container.py examples/Containerfile.bad"
+    ],
+    "resumeBullet": "Created a Python container-hygiene linter catching unpinned base tags, root containers, missing healthchecks, and secret patterns for CI pipelines."
+  },
+  {
+    "id": "do-w3",
+    "trackId": "devops",
+    "type": "weekly",
+    "week": 3,
+    "language": "Bash",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 150,
+    "title": "CI Pre-Flight Gate & Rollback Helper",
+    "summary": "Build a local pre-flight script checking syntax, basic secret regexes, and a simulated blue/green rollback.",
+    "goal": "Practice fast, deterministic release safety before trusting remote CI runners.",
+    "deliverables": [
+      "Run syntax checks across Python/Bash/JSON files and block hardcoded AWS/API key patterns",
+      "Maintain a `releases/` symlink pointer simulating `current` and `previous` deployments",
+      "Implement `rollback.sh` that flips back to `previous`, runs a `/health` probe, and logs elapsed seconds",
+      "Output a concise pass/fail gate report suitable for PR checks"
+    ],
+    "hints": [
+      "Use `ln -sfn` for atomic symlink swaps in the local release simulation."
+    ],
+    "verificationCmds": [
+      "bash -n preflight.sh rollback.sh",
+      "./preflight.sh ."
+    ],
+    "resumeBullet": "Built a Bash CI pre-flight gate and atomic symlink rollback script validating syntax, blocking secret patterns, and verifying post-rollback health."
+  },
+  {
+    "id": "do-w4",
+    "trackId": "devops",
+    "type": "weekly",
+    "week": 4,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 5,
+    "xp": 170,
+    "title": "Kubernetes Manifest Validator & k3s Practice",
+    "summary": "Validate Kubernetes Deployment/Service YAML for resource limits, probes, pinned images, and selector drift.",
+    "goal": "Close the Kubernetes gap on your resume with real hands-on manifest hygiene.",
+    "deliverables": [
+      "Author sample `deployment.yaml`, `service.yaml`, and `ingress.yaml` for a Python API",
+      "Check selector/label mismatches between Service and Deployment pod templates",
+      "Enforce readinessProbe, livenessProbe, CPU/memory requests & limits, and non-`:latest` image tags",
+      "Generate a troubleshooting cheatsheet covering `CrashLoopBackOff`, `ImagePullBackOff`, and `Pending` pods"
+    ],
+    "hints": [
+      "Support JSON-converted YAML or PyYAML with a clean fallback message so tests stay portable."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 k8s_check.py manifests/"
+    ],
+    "resumeBullet": "Developed a Python Kubernetes manifest validator enforcing resource limits, health probes, pinned images, and Service-to-Deployment selector consistency."
+  },
+  {
+    "id": "do-capstone",
+    "trackId": "devops",
+    "type": "capstone",
+    "week": 5,
+    "language": "Python + Bash",
+    "difficulty": "Capstone",
+    "estimatedHours": 14,
+    "xp": 500,
+    "title": "Zero-Touch Container & K8s Release Safety Kit",
+    "summary": "Combine env bootstrap, container auditing, pre-flight secret gates, atomic rollback, and K8s manifest checks into one GitHub Actions–ready release toolkit.",
+    "goal": "Add a strong DevOps & Kubernetes portfolio piece that complements your AWS Terraform/ECS project.",
+    "sourceWeeks": ["do-w1", "do-w2", "do-w3", "do-w4"],
+    "deliverables": [
+      "Package W1–W4 behind a single `release-kit` CLI + `.github/workflows/ci.yml`",
+      "Containerize a tiny `/health` Python API with Podman/Docker using a hardened multi-stage image",
+      "Demonstrate one blocked bad deploy (root/missing probe) and one verified green deploy + rollback",
+      "Document full CI workflow, K8s manifests, and `kubectl` debugging runbook in README"
+    ],
+    "hints": [
+      "If k3s/kind isn't installed locally, document exact cluster-apply steps while proving every validator check runs cleanly in CI."
+    ],
+    "verificationCmds": [
+      "make check",
+      "./preflight.sh . && python3 audit_container.py Containerfile"
+    ],
+    "resumeBullet": "Shipped a CI-ready release safety kit integrating idempotent bootstrapping, container security linting, secret/syntax pre-flight gates, atomic rollback, and Kubernetes manifest validation."
+  },
+  {
+    "id": "as-w1",
+    "trackId": "app-support",
+    "type": "weekly",
+    "week": 1,
+    "language": "Bash",
+    "difficulty": "Easy",
+    "estimatedHours": 3,
+    "xp": 120,
+    "title": "API Header, CORS & Cache Checker",
+    "summary": "Inspect HTTP response headers, CORS preflight behavior, compression, and CDN cache status from the CLI.",
+    "goal": "Turn browser-only mysteries into fast terminal evidence.",
+    "deliverables": [
+      "Check GET and `OPTIONS` preflight headers for a supplied URL and Origin",
+      "Highlight `Cache-Control`, `ETag`, `Age`, `CF-Cache-Status`, and `Content-Encoding`",
+      "Warn on invalid combos (e.g., wildcard CORS origin paired with credentials)",
+      "Print timing breakdown (DNS, connect, TLS, TTFB, total)"
+    ],
+    "hints": [
+      "Use `curl -sS -D - -o /dev/null -H \"Origin: $origin\" -X OPTIONS \"$url\"`."
+    ],
+    "verificationCmds": [
+      "bash -n header_check.sh",
+      "./header_check.sh https://example.com https://app.example.com"
+    ],
+    "resumeBullet": "Built a Bash HTTP/edge diagnostics CLI auditing CORS preflights, cache headers, TLS/TTFB timings, and CDN hit status."
+  },
+  {
+    "id": "as-w2",
+    "trackId": "app-support",
+    "type": "weekly",
+    "week": 2,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 140,
+    "title": "SQL Slow-Query & Error Profiler",
+    "summary": "Build a Python utility that replays sample queries against SQLite, flags full-table scans via `EXPLAIN QUERY PLAN`, and aggregates error logs.",
+    "goal": "Level up from 'the DB is slow' to exact query-plan proof.",
+    "deliverables": [
+      "Seed a 50k-row SQLite sample database (`orders`, `users`) to benchmark realistically",
+      "Compare unindexed vs. indexed lookups and print latency speedup + query plan output",
+      "Parse mock DB error logs grouping deadlocks, timeouts, and constraint violations",
+      "Generate a concise tuning report recommending exact `CREATE INDEX` statements"
+    ],
+    "hints": [
+      "Use `time.perf_counter()` across multiple runs and report median latency."
+    ],
+    "verificationCmds": [
+      "python3 -m py_compile db_profiler.py",
+      "python3 db_profiler.py --benchmark"
+    ],
+    "resumeBullet": "Engineered a Python SQL query profiler using EXPLAIN QUERY PLAN benchmarks to detect full-table scans, quantify index speedups, and group DB error patterns."
+  },
+  {
+    "id": "as-w3",
+    "trackId": "app-support",
+    "type": "weekly",
+    "week": 3,
+    "language": "Bash",
+    "difficulty": "Easy",
+    "estimatedHours": 3,
+    "xp": 130,
+    "title": "Synthetic User Journey & Asset Checker",
+    "summary": "Verify login → API fetch → static asset integrity in one repeatable Bash smoke test.",
+    "goal": "Catch broken deployments before customers open tickets.",
+    "deliverables": [
+      "Execute a multi-step HTTP flow passing cookies/tokens from step 1 to step 2 (cookie jar via `mktemp`)",
+      "Assert expected JSON keys/values and verify key JS/CSS assets return 200 without 404s",
+      "Mask/clean up temporary cookies on `EXIT` using `trap`",
+      "Save a pass/fail summary line with total flow latency"
+    ],
+    "hints": [
+      "Use `python3 -c 'import json,sys; ...'` for lightweight JSON assertions inside Bash if `jq` isn't present."
+    ],
+    "verificationCmds": [
+      "bash -n journey.sh",
+      "./journey.sh http://127.0.0.1:8000"
+    ],
+    "resumeBullet": "Created a Bash synthetic journey checker verifying multi-step API flows, static asset availability, and response latency with safe secret cleanup."
+  },
+  {
+    "id": "as-w4",
+    "trackId": "app-support",
+    "type": "weekly",
+    "week": 4,
+    "language": "Python",
+    "difficulty": "Medium",
+    "estimatedHours": 4,
+    "xp": 150,
+    "title": "Support Ticket Sanitizer & Repro Pack Builder",
+    "summary": "Turn raw user bug reports + logs into redacted, engineer-ready reproduction packs with copy-pasteable `curl` commands.",
+    "goal": "Stand out in SaaS/Web support roles by writing crisp, secret-safe escalations.",
+    "deliverables": [
+      "Redact Authorization Bearer headers, API keys, emails, and cookie tokens via regex",
+      "Format a clean Markdown repro pack: environment, steps, expected vs. actual, UTC timestamp, correlation ID",
+      "Generate a sanitized `curl` command ready for backend engineers to replay",
+      "Add unit tests proving zero fake secrets survive redaction"
+    ],
+    "hints": [
+      "Test tricky edge cases like lowercase header names (`authorization:`) and query-string `?api_key=...`."
+    ],
+    "verificationCmds": [
+      "python3 -m unittest discover -s tests",
+      "python3 repro_pack.py sample_ticket.json"
+    ],
+    "resumeBullet": "Built a Python support escalation tool that redacts credentials/PII from logs and generates standardized Markdown reproduction packs with replayable curl commands."
+  },
+  {
+    "id": "as-capstone",
+    "trackId": "app-support",
+    "type": "capstone",
+    "week": 5,
+    "language": "Python + Bash",
+    "difficulty": "Capstone",
+    "estimatedHours": 12,
+    "xp": 450,
+    "title": "Web & API Reliability Support Bench",
+    "summary": "Combine CORS/cache diagnostics, SQL query profiling, synthetic user checks, and redacted repro packs into one support workbench paired with a tiny demo API.",
+    "goal": "Showcase your unique blend of frontend/edge internship experience and backend troubleshooting depth.",
+    "sourceWeeks": ["as-w1", "as-w2", "as-w3", "as-w4"],
+    "deliverables": [
+      "Include a small sample FastAPI/stdlib API with toggleable bugs (bad CORS header, slow unindexed query, broken asset)",
+      "Run all 4 weekly tools from a single `support-bench` CLI producing one consolidated escalation folder",
+      "Commit before/after proof showing the slow query speedup and sanitized repro bundle",
+      "Write a crisp README highlighting real screenshots/terminal output"
+    ],
+    "hints": [
+      "Tie the README narrative directly to debugging modern SPAs behind CDNs (Vercel/Cloudflare Workers)."
+    ],
+    "verificationCmds": [
+      "make test",
+      "./support-bench diagnose http://127.0.0.1:8000"
+    ],
+    "resumeBullet": "Shipped a Web & API Support Workbench unifying HTTP/CORS/CDN probing, SQL query-plan profiling, synthetic journey testing, and secret-safe escalation bundles."
+  }
+]

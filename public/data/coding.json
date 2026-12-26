@@ -1,0 +1,328 @@
+[
+  {
+    "id": "sql-unhealthy",
+    "language": "SQL",
+    "trackId": "cloud-support",
+    "difficulty": "Easy",
+    "topic": "WHERE Filtering",
+    "prompt": "Return `hostname` and `status` for all servers that are NOT `healthy`, ordered alphabetically by `hostname`.",
+    "starter": "SELECT hostname, status\nFROM servers\n-- filter non-healthy servers and sort\n",
+    "hint": "Use `WHERE status != 'healthy' ORDER BY hostname;`.",
+    "ordered": true,
+    "expectedRows": [
+      ["api-app-1", "degraded"],
+      ["cdn-node-1", "degraded"],
+      ["db-mysql-1", "unhealthy"]
+    ],
+    "checks": [
+      { "label": "Selects hostname, status FROM servers", "pattern": "SELECT\\s+hostname\\s*,\\s*status\\s+FROM\\s+servers" },
+      { "label": "Filters out healthy servers", "pattern": "(status\\s*!=\\s*'healthy'|status\\s*<>\\s*'healthy'|status\\s+IN\\s*\\()" },
+      { "label": "Orders by hostname", "pattern": "ORDER\\s+BY\\s+hostname" }
+    ],
+    "solution": "SELECT hostname, status\nFROM servers\nWHERE status != 'healthy'\nORDER BY hostname;",
+    "explanation": "Filtering unhealthy/degraded nodes first is usually query #1 when triaging an alert storm.",
+    "docLabel": "SQLite SELECT Docs",
+    "docUrl": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+    "id": "sql-slowest",
+    "language": "SQL",
+    "trackId": "app-support",
+    "difficulty": "Easy",
+    "topic": "ORDER BY & LIMIT",
+    "prompt": "Find the 3 slowest HTTP requests — return `path`, `status_code`, and `latency_ms`, slowest first.",
+    "starter": "SELECT path, status_code, latency_ms\nFROM http_logs\n-- sort slowest first and keep top 3\n",
+    "hint": "Use `ORDER BY latency_ms DESC LIMIT 3;`.",
+    "ordered": true,
+    "expectedRows": [
+      ["/checkout", 504, 1520],
+      ["/api/orders", 502, 920],
+      ["/checkout", 502, 840]
+    ],
+    "checks": [
+      { "label": "Queries http_logs", "pattern": "FROM\\s+http_logs" },
+      { "label": "Sorts latency_ms descending", "pattern": "ORDER\\s+BY\\s+latency_ms\\s+DESC" },
+      { "label": "Limits to 3 rows", "pattern": "LIMIT\\s+3\\b" }
+    ],
+    "solution": "SELECT path, status_code, latency_ms\nFROM http_logs\nORDER BY latency_ms DESC\nLIMIT 3;",
+    "explanation": "Sorting descending with LIMIT finds outlier timeouts immediately without dumping thousands of log lines.",
+    "docLabel": "SQLite ORDER BY & LIMIT",
+    "docUrl": "https://www.sqlite.org/lang_select.html#resultset"
+  },
+  {
+    "id": "sql-count-sev",
+    "language": "SQL",
+    "trackId": "noc",
+    "difficulty": "Easy",
+    "topic": "GROUP BY & COUNT",
+    "prompt": "Count how many incidents exist for each `severity` (`P1`, `P2`, `P3`), ordered by `severity`.",
+    "starter": "SELECT severity, COUNT(*)\nFROM incidents\n-- group and sort\n",
+    "hint": "Add `GROUP BY severity ORDER BY severity;`.",
+    "ordered": true,
+    "expectedRows": [
+      ["P1", 1],
+      ["P2", 3],
+      ["P3", 2]
+    ],
+    "checks": [
+      { "label": "Uses COUNT(*)", "pattern": "COUNT\\s*\\(" },
+      { "label": "Groups by severity", "pattern": "GROUP\\s+BY\\s+severity" },
+      { "label": "Orders by severity", "pattern": "ORDER\\s+BY\\s+severity" }
+    ],
+    "solution": "SELECT severity, COUNT(*)\nFROM incidents\nGROUP BY severity\nORDER BY severity;",
+    "explanation": "Grouping by severity powers every weekly NOC shift review and incident dashboard.",
+    "docLabel": "SQLite Aggregate Functions",
+    "docUrl": "https://www.sqlite.org/lang_aggfunc.html"
+  },
+  {
+    "id": "sql-mttr",
+    "language": "SQL",
+    "trackId": "noc",
+    "difficulty": "Easy",
+    "topic": "AVG (MTTR)",
+    "prompt": "Calculate the average `duration_min` (MTTR) for `resolved` `P2` incidents. Return a single column.",
+    "starter": "SELECT AVG(duration_min)\nFROM incidents\n-- filter resolved P2 incidents\n",
+    "hint": "Filter with `WHERE severity = 'P2' AND status = 'resolved'`.",
+    "ordered": false,
+    "expectedRows": [[30.0]],
+    "checks": [
+      { "label": "Uses AVG(duration_min)", "pattern": "AVG\\s*\\(\\s*duration_min\\s*\\)" },
+      { "label": "Filters severity = 'P2'", "pattern": "severity\\s*=\\s*'P2'" },
+      { "label": "Filters status = 'resolved'", "pattern": "status\\s*=\\s*'resolved'" }
+    ],
+    "solution": "SELECT AVG(duration_min)\nFROM incidents\nWHERE severity = 'P2' AND status = 'resolved';",
+    "explanation": "Always exclude `open` incidents from MTTR — an unresolved ticket's elapsed time shouldn't skew completed recovery averages.",
+    "docLabel": "SQLite AVG()",
+    "docUrl": "https://www.sqlite.org/lang_aggfunc.html#avg"
+  },
+  {
+    "id": "sql-join",
+    "language": "SQL",
+    "trackId": "cloud-support",
+    "difficulty": "Medium",
+    "topic": "INNER JOIN",
+    "prompt": "Join `incidents` with `servers` to show `hostname`, `severity`, and `duration_min` for all `open` incidents.",
+    "starter": "SELECT s.hostname, i.severity, i.duration_min\nFROM incidents i\n-- join servers on server_id and filter open\n",
+    "hint": "Use `JOIN servers s ON i.server_id = s.id WHERE i.status = 'open';`.",
+    "ordered": false,
+    "expectedRows": [["db-mysql-1", "P2", 30]],
+    "checks": [
+      { "label": "Joins servers on server_id = id", "pattern": "JOIN\\s+servers.*ON.*server_id\\s*=\\s*.*id" },
+      { "label": "Filters status = 'open'", "pattern": "status\\s*=\\s*'open'" }
+    ],
+    "solution": "SELECT s.hostname, i.severity, i.duration_min\nFROM incidents i\nJOIN servers s ON i.server_id = s.id\nWHERE i.status = 'open';",
+    "explanation": "Real production incident tables store numeric IDs (`server_id`); joining lookup tables turns IDs into readable hostnames.",
+    "docLabel": "SQLite JOIN Operator",
+    "docUrl": "https://www.sqlite.org/syntax/join-clause.html"
+  },
+  {
+    "id": "sql-having",
+    "language": "SQL",
+    "trackId": "cloud-support",
+    "difficulty": "Medium",
+    "topic": "GROUP BY + HAVING",
+    "prompt": "Find servers with **2 or more** incidents. Return `hostname` and incident count, ordered by `hostname`.",
+    "starter": "SELECT s.hostname, COUNT(*) AS cnt\nFROM incidents i\nJOIN servers s ON i.server_id = s.id\n-- group by hostname and filter count >= 2\n",
+    "hint": "Use `GROUP BY s.hostname HAVING COUNT(*) >= 2 ORDER BY s.hostname;` (remember: `WHERE` runs before grouping, `HAVING` runs after!).",
+    "ordered": true,
+    "expectedRows": [
+      ["api-app-1", 3],
+      ["db-mysql-1", 2]
+    ],
+    "checks": [
+      { "label": "Joins servers", "pattern": "JOIN\\s+servers" },
+      { "label": "Groups by hostname", "pattern": "GROUP\\s+BY\\s+(s\\.)?hostname" },
+      { "label": "Filters groups with HAVING COUNT(*) >= 2", "pattern": "HAVING\\s+COUNT\\s*\\(.*\\)\\s*>=\\s*2" }
+    ],
+    "solution": "SELECT s.hostname, COUNT(*) AS cnt\nFROM incidents i\nJOIN servers s ON i.server_id = s.id\nGROUP BY s.hostname\nHAVING COUNT(*) >= 2\nORDER BY s.hostname;",
+    "explanation": "Classic SQL interview trap: use `HAVING` (never `WHERE`) to filter aggregated counts like `COUNT(*) >= 2`.",
+    "docLabel": "SQLite HAVING Clause",
+    "docUrl": "https://www.sqlite.org/lang_select.html#whereclause"
+  },
+  {
+    "id": "sql-5xx",
+    "language": "SQL",
+    "trackId": "app-support",
+    "difficulty": "Medium",
+    "topic": "5xx Log Breakdown",
+    "prompt": "Count `5xx` errors (`status_code >= 500`) grouped by `path`. Return `path` and error count, sorted by `path`.",
+    "starter": "SELECT path, COUNT(*) AS errs\nFROM http_logs\n-- filter 5xx, group by path, sort by path\n",
+    "hint": "Use `WHERE status_code >= 500 GROUP BY path ORDER BY path;`.",
+    "ordered": true,
+    "expectedRows": [
+      ["/api/orders", 1],
+      ["/checkout", 2],
+      ["/health", 1],
+      ["/login", 1]
+    ],
+    "checks": [
+      { "label": "Filters status_code >= 500", "pattern": "status_code\\s*>=\\s*500" },
+      { "label": "Groups by path", "pattern": "GROUP\\s+BY\\s+path" },
+      { "label": "Orders by path", "pattern": "ORDER\\s+BY\\s+path" }
+    ],
+    "solution": "SELECT path, COUNT(*) AS errs\nFROM http_logs\nWHERE status_code >= 500\nGROUP BY path\nORDER BY path;",
+    "explanation": "Instant root-cause narrowing: `/checkout` accounts for half of the 5xx failures right away.",
+    "docLabel": "MDN HTTP 5xx Errors",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  {
+    "id": "sql-idx",
+    "language": "SQL",
+    "trackId": "app-support",
+    "difficulty": "Medium",
+    "topic": "EXPLAIN & Composite Index",
+    "prompt": "Create a composite index on `http_logs (status_code, path)` so `EXPLAIN QUERY PLAN` switches from a full `SCAN` to `SEARCH USING INDEX`.",
+    "starter": "-- Create index on http_logs covering (status_code, path)\n",
+    "hint": "Use `CREATE INDEX idx_logs_status_path ON http_logs (status_code, path);`.",
+    "verifySelect": "SELECT path FROM http_logs WHERE status_code = 502 AND path = '/checkout'",
+    "expectPlanContains": "INDEX",
+    "checks": [
+      { "label": "Uses CREATE INDEX", "pattern": "CREATE\\s+(UNIQUE\\s+)?INDEX" },
+      { "label": "Targets ON http_logs", "pattern": "\\bON\\s+http_logs\\b" },
+      { "label": "Covers (status_code, path)", "pattern": "\\(\\s*status_code\\s*,\\s*path" }
+    ],
+    "solution": "CREATE INDEX idx_logs_status_path ON http_logs (status_code, path);",
+    "explanation": "When you hit Run SQL locally, OpsQuest actually creates your index on the in-memory DB and prints SQLite's live `EXPLAIN QUERY PLAN` proving `USING COVERING INDEX`!",
+    "docLabel": "SQLite Query Planning",
+    "docUrl": "https://www.sqlite.org/eqp.html"
+  },
+  {
+    "id": "code-dns",
+    "language": "Bash",
+    "trackId": "cloud-support",
+    "difficulty": "Easy",
+    "topic": "DNS & HTTP Triage",
+    "prompt": "Write a command sequence that resolves the IP for api.example.com and checks its HTTP response status code.",
+    "starter": "# 1) Resolve DNS for api.example.com\n# 2) Print HTTP status code with curl\n",
+    "hint": "Pair `dig +short api.example.com` with `curl -sS -o /dev/null -w '%{http_code}' https://api.example.com`.",
+    "checks": [
+      { "label": "Uses dig to query DNS", "pattern": "\\bdig\\b" },
+      { "label": "Targets api.example.com", "pattern": "api\\.example\\.com" },
+      { "label": "Uses curl to probe HTTP", "pattern": "\\bcurl\\b" },
+      { "label": "Extracts HTTP status code (-w / -I / -i)", "pattern": "(-w|--write-out|\\s-I\\b|\\s-svI\\b|\\s-i\\b)" }
+    ],
+    "solution": "dig +short api.example.com\ncurl -sS -o /dev/null -w '%{http_code}\\n' https://api.example.com",
+    "explanation": "Always split DNS resolution (`dig`) from HTTP probing (`curl`) so you know whether a failure happens before or after connecting to the IP.",
+    "docLabel": "curl manpage",
+    "docUrl": "https://curl.se/docs/manpage.html"
+  },
+  {
+    "id": "code-journal",
+    "language": "Bash",
+    "trackId": "noc",
+    "difficulty": "Easy",
+    "topic": "systemd Log Triage",
+    "prompt": "Show error-level logs for the nginx service from the last 15 minutes using journalctl.",
+    "starter": "# Filter nginx errors from the past 15 minutes\n",
+    "hint": "Combine `-u nginx`, `--since`, and `-p err`.",
+    "checks": [
+      { "label": "Uses journalctl", "pattern": "\\bjournalctl\\b" },
+      { "label": "Filters unit nginx (-u nginx)", "pattern": "-u\\s+nginx" },
+      { "label": "Limits time window (--since / -S)", "pattern": "(--since|-S)\\s+['\"]?15\\s*min" },
+      { "label": "Filters error priority (-p err / -p 3)", "pattern": "-p\\s+(err|error|3)\\b" }
+    ],
+    "solution": "journalctl -u nginx --since '15 min ago' -p err --no-pager",
+    "explanation": "Filtering by unit, recent window, and priority stops you from scrolling through unrelated info lines during an outage.",
+    "docLabel": "systemd journalctl Reference",
+    "docUrl": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+  },
+  {
+    "id": "code-ports",
+    "language": "Bash",
+    "trackId": "cloud-support",
+    "difficulty": "Easy",
+    "topic": "Listening Ports",
+    "prompt": "Inspect all listening TCP/UDP sockets numerically with their owning process using `ss`.",
+    "starter": "# List listening TCP/UDP ports with process names\n",
+    "hint": "Use `-tulpn`.",
+    "checks": [
+      { "label": "Uses ss", "pattern": "\\bss\\b" },
+      { "label": "Shows TCP (-t)", "pattern": "(-[a-zA-Z]*t|--tcp)" },
+      { "label": "Shows listening sockets (-l)", "pattern": "(-[a-zA-Z]*l|--listening)" },
+      { "label": "Numeric ports (-n)", "pattern": "(-[a-zA-Z]*n|--numeric)" }
+    ],
+    "solution": "ss -tulpn",
+    "explanation": "`ss -tulpn` reveals whether your app accidentally bound to `127.0.0.1:8000` instead of `0.0.0.0:8000` behind a load balancer.",
+    "docLabel": "Linux ss Manual",
+    "docUrl": "https://man7.org/linux/man-pages/man8/ss.8.html"
+  },
+  {
+    "id": "code-disk",
+    "language": "Bash",
+    "trackId": "devops",
+    "difficulty": "Easy",
+    "topic": "Disk & Inode Check",
+    "prompt": "Check both human-readable disk byte usage AND filesystem inode usage.",
+    "starter": "# Check bytes and inodes\n",
+    "hint": "Run `df -h` and `df -i`.",
+    "checks": [
+      { "label": "Checks human-readable bytes (df -h)", "pattern": "df\\s+-[a-zA-Z]*h" },
+      { "label": "Checks inodes (df -i)", "pattern": "df\\s+-[a-zA-Z]*i" }
+    ],
+    "solution": "df -h\ndf -i",
+    "explanation": "Millions of tiny files can exhaust 100% of inodes while `df -h` still reports free gigabytes.",
+    "docLabel": "GNU coreutils df",
+    "docUrl": "https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html"
+  },
+  {
+    "id": "code-py-mttr",
+    "language": "Python",
+    "trackId": "noc",
+    "difficulty": "Easy",
+    "topic": "MTTR Function",
+    "prompt": "Write a Python function `calc_mttr(minutes)` returning the average recovery time, or `0.0` if empty.",
+    "starter": "def calc_mttr(minutes):\n    # Handle empty list, then return mean\n    pass\n",
+    "hint": "Guard with `if not minutes: return 0.0`, then return `sum(minutes) / len(minutes)`.",
+    "checks": [
+      { "label": "Defines def calc_mttr(minutes):", "pattern": "def\\s+calc_mttr\\s*\\(\\s*\\w+\\s*\\)" },
+      { "label": "Guards against empty input", "pattern": "(if\\s+not\\s+\\w+|len\\(\\w+\\)\\s*==\\s*0)" },
+      { "label": "Uses sum(...) / len(...)", "pattern": "sum\\s*\\(.*\\)\\s*/\\s*len\\s*\\(" },
+      { "label": "Returns a value", "pattern": "\\breturn\\b" }
+    ],
+    "solution": "def calc_mttr(minutes):\n    if not minutes:\n        return 0.0\n    return sum(minutes) / len(minutes)",
+    "explanation": "Always guard against empty lists before dividing so a quiet week doesn't raise ZeroDivisionError.",
+    "docLabel": "Python sum()",
+    "docUrl": "https://docs.python.org/3/library/functions.html#sum"
+  },
+  {
+    "id": "code-py-5xx",
+    "language": "Python",
+    "trackId": "cloud-support",
+    "difficulty": "Medium",
+    "topic": "5xx Error Rate",
+    "prompt": "Write `error_rate(codes)` returning the percentage of `5xx` codes (`500 <= c < 600`), or `0.0` if empty.",
+    "starter": "def error_rate(codes):\n    # Count 500..599 and return percentage\n    pass\n",
+    "hint": "Count `sum(1 for c in codes if 500 <= c < 600)` and multiply `(errors / len(codes)) * 100`.",
+    "checks": [
+      { "label": "Defines def error_rate(codes):", "pattern": "def\\s+error_rate\\s*\\(\\s*\\w+\\s*\\)" },
+      { "label": "Handles empty list safely", "pattern": "(if\\s+not\\s+\\w+|len\\(\\w+\\)\\s*==\\s*0)" },
+      { "label": "Checks 5xx range (>= 500)", "pattern": "(500\\s*<=|>=\\s*500)" },
+      { "label": "Converts ratio to percentage (* 100)", "pattern": "\\*\\s*100" }
+    ],
+    "solution": "def error_rate(codes):\n    if not codes:\n        return 0.0\n    errors = sum(1 for c in codes if 500 <= c < 600)\n    return (errors / len(codes)) * 100",
+    "explanation": "Bounding `500 <= c < 600` prevents malformed numeric values from inflating your 5xx alert rate.",
+    "docLabel": "MDN HTTP Status Codes",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  {
+    "id": "code-py-redact",
+    "language": "Python",
+    "trackId": "app-support",
+    "difficulty": "Medium",
+    "topic": "Secret Redaction",
+    "prompt": "Use `re.sub` inside `redact(line)` to replace `Bearer <token>` (case-insensitive) with `Bearer [REDACTED]`.",
+    "starter": "import re\n\ndef redact(line):\n    # Replace Bearer tokens safely\n    pass\n",
+    "hint": "Use `re.sub(r'Bearer\\s+\\S+', 'Bearer [REDACTED]', line, flags=re.IGNORECASE)`.",
+    "checks": [
+      { "label": "Imports re", "pattern": "import\\s+re\\b" },
+      { "label": "Uses re.sub(...)", "pattern": "re\\.sub\\s*\\(" },
+      { "label": "Matches Bearer token pattern", "pattern": "Bearer" },
+      { "label": "Replaces with [REDACTED]", "pattern": "REDACTED" },
+      { "label": "Case-insensitive flag (IGNORECASE / re.I)", "pattern": "(IGNORECASE|re\\.I\\b)" }
+    ],
+    "solution": "import re\n\ndef redact(line):\n    return re.sub(r'Bearer\\s+\\S+', 'Bearer [REDACTED]', line, flags=re.IGNORECASE)",
+    "explanation": "HTTP headers are case-insensitive, so `re.IGNORECASE` catches `bearer`, `Bearer`, and `BEARER` before tickets leave your terminal.",
+    "docLabel": "Python re.sub() Docs",
+    "docUrl": "https://docs.python.org/3/library/re.html#re.sub"
+  }
+]

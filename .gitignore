@@ -1,5 +1,5 @@
 # Runtime database & Python cache
-data/
+/data/
 __pycache__/
 *.pyc
 *.pyo

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "cloud-support",
+    "name": "Cloud Support Associate",
+    "shortName": "Cloud Support",
+    "icon": "cloud",
+    "accent": "#cc785c",
+    "fitLabel": "Primary Fit",
+    "tagline": "Diagnose VPC, ALB, DNS, ECS, RDS, and IAM issues under SLA pressure.",
+    "resumeStrengths": [
+      "AWS Certified Cloud Practitioner (CLF-C02, 828/1000)",
+      "Multi-AZ AWS stack with ALB, ECS Fargate, private RDS MySQL, CloudWatch & SNS",
+      "Hands-on diagnostics with dig, curl, ss, systemctl, journalctl, and Security Groups"
+    ],
+    "gapsToClose": [
+      "Repeatable troubleshooting CLI scripts and structured RCA templates",
+      "Deeper subnetting/CIDR, TLS handshake, and AWS IAM policy debugging drills",
+      "Simulated live-incident runbooks with concrete MTTR evidence"
+    ],
+    "coreSkills": [
+      "TCP/IP, DNS & TLS triage",
+      "HTTP 4xx/5xx & reverse-proxy log analysis",
+      "Linux service & disk recovery",
+      "AWS networking, IAM & CloudWatch RCA"
+    ],
+    "interviewPrompts": [
+      "A user reports 502 Bad Gateway behind an ALB. Walk through your exact isolation steps.",
+      "An ECS task keeps restarting on /health checks even though the container runs locally. What do you inspect first?",
+      "Explain the difference between Security Groups and NACLs when debugging a timeout to RDS :3306."
+    ],
+    "roadmapPillars": [
+      "OS & Linux Basics (processes, systemd, disk & inodes)",
+      "Networking & Protocols (OSI, TCP/IP, DNS, HTTP/HTTPS, TLS)",
+      "Cloud Core (AWS VPC, IAM, ALB, ECS, RDS, CloudWatch)",
+      "Troubleshooting, Logging & Blameless RCAs"
+    ],
+    "referenceLinks": [
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — AWS",
+        "url": "https://roadmap.sh/aws"
+      },
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — Linux",
+        "url": "https://roadmap.sh/linux"
+      },
+      {
+        "type": "Projects",
+        "label": "roadmap.sh — Linux Projects",
+        "url": "https://roadmap.sh/linux/projects"
+      },
+      {
+        "type": "Wiki",
+        "label": "AWS ALB Troubleshooting Docs",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+      },
+      {
+        "type": "Wiki",
+        "label": "AWS VPC Security & Subnets",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+      }
+    ],
+    "nextTopics": [
+      "AWS CloudTrail & IAM Policy Simulator",
+      "DNSSEC & Route 53 routing policies",
+      "OpenTelemetry / structured JSON logging"
+    ]
+  },
+  {
+    "id": "noc",
+    "name": "NOC Engineer",
+    "shortName": "NOC",
+    "icon": "activity",
+    "accent": "#d49145",
+    "fitLabel": "Direct Fit",
+    "tagline": "Keep uptime high with active monitoring, alert hygiene, escalation, and shift handovers.",
+    "resumeStrengths": [
+      "Prometheus, Node Exporter, Blackbox Exporter, Alertmanager & Grafana stack",
+      "Self-healing Python webhook service recording incident reports and MTTR in JSONL",
+      "CloudWatch alarms wired to SNS incident notifications"
+    ],
+    "gapsToClose": [
+      "Alert deduplication and flapping-suppression patterns",
+      "SLA/SLO error budget math and structured shift handover reports",
+      "Escalation workflows and multi-endpoint latency baselines"
+    ],
+    "coreSkills": [
+      "Uptime & latency probing",
+      "Alert noise reduction & flap detection",
+      "Escalation watchdogs & webhooks",
+      "SLA uptime budgets & shift handovers"
+    ],
+    "interviewPrompts": [
+      "How do you handle an alert storm where 40 hosts page simultaneously after a switch reboot?",
+      "What belongs in a clean shift handover note for an unresolved P2 incident?",
+      "If monthly uptime is 99.9%, how many minutes of downtime fit inside the error budget?"
+    ],
+    "roadmapPillars": [
+      "Linux Administration & Active Polling (HTTP, DNS, ICMP)",
+      "Metrics & Alerting (Prometheus, Grafana, Alertmanager)",
+      "Reliability Metrics (SLI, SLO, SLA, Error Budgets, MTTR)",
+      "Escalation, Alert Hygiene & Shift Handovers"
+    ],
+    "referenceLinks": [
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — DevOps & SRE",
+        "url": "https://roadmap.sh/devops"
+      },
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — Linux",
+        "url": "https://roadmap.sh/linux"
+      },
+      {
+        "type": "Projects",
+        "label": "roadmap.sh — DevOps Projects",
+        "url": "https://roadmap.sh/devops/projects"
+      },
+      {
+        "type": "Wiki",
+        "label": "Google SRE Workbook (SLOs)",
+        "url": "https://sre.google/workbook/implementing-slos/"
+      },
+      {
+        "type": "Wiki",
+        "label": "Prometheus Alerting Rules",
+        "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      },
+      {
+        "type": "Wiki",
+        "label": "Atlassian Incident Handbook",
+        "url": "https://www.atlassian.com/incident-management/handbook"
+      }
+    ],
+    "nextTopics": [
+      "Log aggregation (Loki / ELK basics)",
+      "Distributed tracing (Jaeger / OpenTelemetry)",
+      "Runbook automation & on-call drills"
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "Junior DevOps Engineer",
+    "shortName": "Jr. DevOps",
+    "icon": "rocket",
+    "accent": "#181715",
+    "fitLabel": "Secondary Fit",
+    "tagline": "Automate environments, containers, CI/CD checks, rollbacks, and Kubernetes basics.",
+    "resumeStrengths": [
+      "Terraform with encrypted, versioned S3 backend and GitHub Actions OIDC",
+      "Docker, Podman, ECS Fargate circuit-breaker deployments in 3m 12s",
+      "Ubuntu, Bash, Python, and automated disk remediation"
+    ],
+    "gapsToClose": [
+      "Kubernetes/k3s manifests, probes, Ingress, and config drift checks",
+      "CI pre-flight secret scanning and deterministic rollback drills",
+      "Container image hygiene, minimal builds, and non-root checks"
+    ],
+    "coreSkills": [
+      "Idempotent environment bootstrapping",
+      "Container security & hygiene audits",
+      "CI pre-flight gates & safe rollbacks",
+      "Compose / Kubernetes manifest validation"
+    ],
+    "interviewPrompts": [
+      "Why prefer short-lived OIDC tokens over static IAM access keys in GitHub Actions?",
+      "A Kubernetes pod enters CrashLoopBackOff. Which three commands tell you why?",
+      "How do you make a Bash setup script safe to re-run without breaking state?"
+    ],
+    "roadmapPillars": [
+      "Programming & Shell (Python, Bash, Git workflows)",
+      "OS, Networking & Reverse Proxies (Linux, SSH, Nginx, TLS)",
+      "Containers & Orchestration (Docker/Podman, Kubernetes)",
+      "CI/CD, IaC & Observability (GitHub Actions, Terraform, Prometheus)"
+    ],
+    "referenceLinks": [
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — DevOps",
+        "url": "https://roadmap.sh/devops"
+      },
+      {
+        "type": "Projects",
+        "label": "roadmap.sh — DevOps Projects",
+        "url": "https://roadmap.sh/devops/projects"
+      },
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — Kubernetes",
+        "url": "https://roadmap.sh/kubernetes"
+      },
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — AWS",
+        "url": "https://roadmap.sh/aws"
+      },
+      {
+        "type": "Wiki",
+        "label": "Kubernetes Pod Debugging",
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
+      },
+      {
+        "type": "Wiki",
+        "label": "Docker Multi-Stage Builds",
+        "url": "https://docs.docker.com/build/building/multi-stage/"
+      }
+    ],
+    "nextTopics": [
+      "Configuration Management (Ansible)",
+      "GitOps (Argo CD / Flux)",
+      "Helm charts & Terraform modules",
+      "DevSecOps scanning & OpenTelemetry"
+    ]
+  },
+  {
+    "id": "app-support",
+    "name": "Application & Web Support",
+    "shortName": "App / Web",
+    "icon": "globe",
+    "accent": "#4a9e8d",
+    "fitLabel": "Hybrid Fit",
+    "tagline": "Bridge HTTP/edge debugging, APIs, databases, and customer-facing web issues.",
+    "resumeStrengths": [
+      "GreedyGame Frontend Internship: Next.js, Vercel static exports, Cloudflare Workers",
+      "Python, FastAPI, SQL/MySQL, and Nginx familiarity",
+      "Strong curl, DNS, and HTTP/HTTPS debugging foundations"
+    ],
+    "gapsToClose": [
+      "Cache-Control, CORS, cookie, and CDN edge-header debugging fluency",
+      "SQL slow-query profiling and index awareness for MySQL/SQLite",
+      "Packaging crisp bug reproduction packs for engineering escalation"
+    ],
+    "coreSkills": [
+      "API headers, CORS, TLS & edge cache checks",
+      "SQL error & slow-query profiling",
+      "Synthetic user journeys & asset checks",
+      "Customer ticket triage & repro bundles"
+    ],
+    "interviewPrompts": [
+      "A SPA fails with a CORS error only in production behind a CDN. How do you isolate browser vs. edge vs. origin?",
+      "How do you prove whether a slow API endpoint is DB-bound, CPU-bound, or network-bound?",
+      "What evidence do you include before escalating a bug ticket to backend engineers?"
+    ],
+    "roadmapPillars": [
+      "HTTP, Browser & Edge Debugging (CORS, Cache-Control, CDN)",
+      "APIs & Backend Flows (REST, status codes, FastAPI logs)",
+      "SQL & Database Troubleshooting (EXPLAIN, indexes, locks)",
+      "Synthetic Monitoring & Secret-Safe Escalation Packs"
+    ],
+    "referenceLinks": [
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — SQL",
+        "url": "https://roadmap.sh/sql"
+      },
+      {
+        "type": "Projects",
+        "label": "roadmap.sh — SQL Projects",
+        "url": "https://roadmap.sh/sql/projects"
+      },
+      {
+        "type": "Roadmap",
+        "label": "roadmap.sh — Linux",
+        "url": "https://roadmap.sh/linux"
+      },
+      {
+        "type": "Wiki",
+        "label": "MDN CORS Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      },
+      {
+        "type": "Wiki",
+        "label": "SQLite EXPLAIN QUERY PLAN",
+        "url": "https://www.sqlite.org/eqp.html"
+      },
+      {
+        "type": "Wiki",
+        "label": "MDN HTTP Status 502",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502"
+      }
+    ],
+    "nextTopics": [
+      "OAuth/JWT & session cookie debugging",
+      "MySQL locks & slow-query logs",
+      "Webhook retries & idempotency keys"
+    ]
+  }
+]

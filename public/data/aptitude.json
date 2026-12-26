@@ -1,0 +1,746 @@
+[
+  {
+    "id": "q01",
+    "category": "Quantitative",
+    "topic": "Percentages",
+    "difficulty": "Easy",
+    "prompt": "A cloud instance monthly bill increases by 25%. By what percentage must it be reduced to return to the original amount?",
+    "options": [
+      "15%",
+      "20%",
+      "25%",
+      "30%"
+    ],
+    "correctIndex": 1,
+    "formula": "Required % reduction = [r / (100 + r)] × 100",
+    "hint": "Assume the original bill is ₹100. After a 25% rise it becomes ₹125, not the old base.",
+    "steps": [
+      "Let the original bill = 100.",
+      "After a 25% increase, the new bill = 100 + 25 = 125.",
+      "To go back to 100, reduce by 25 on the new base of 125.",
+      "(25 / 125) × 100 = 20%."
+    ],
+    "shortcut": "25% is +1/4, so the inverse drop is -1/5 = 20%.",
+    "optionNotes": [
+      "15% of 125 only cuts 18.75, leaving 106.25 (> 100).",
+      "Correct: 20% of 125 = 25, returning cleanly to 100.",
+      "Common trap: -25% on 125 gives 93.75, not 100.",
+      "30% of 125 drops too far to 87.5."
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "Quantitative",
+    "topic": "Time & Work",
+    "difficulty": "Medium",
+    "prompt": "Worker A finishes a server migration task in 12 hours and Worker B finishes it in 18 hours. Working together, how long will they take?",
+    "options": [
+      "6.5 hours",
+      "7.2 hours",
+      "8 hours",
+      "15 hours"
+    ],
+    "correctIndex": 1,
+    "formula": "Combined time = (A × B) / (A + B)",
+    "hint": "Add their 1-hour work rates: 1/12 + 1/18.",
+    "steps": [
+      "Rate of A = 1/12 task per hour; Rate of B = 1/18 task per hour.",
+      "Combined rate = 1/12 + 1/18 = 3/36 + 2/36 = 5/36 task per hour.",
+      "Total time = 36 / 5 = 7.2 hours (7 hours 12 minutes)."
+    ],
+    "shortcut": "Shortcut: (12 × 18) / (12 + 18) = 216 / 30 = 7.2 hours.",
+    "optionNotes": [
+      "Underestimates combined rate; (12×18)/30 = 7.2, not 6.5.",
+      "Correct: 1/12 + 1/18 = 5/36 → 36/5 = 7.2 hours.",
+      "8 hours corresponds to a slower rate of 1/8 per hour.",
+      "Trap: averaging 12 and 18 gives a time slower than A alone!"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "Quantitative",
+    "topic": "Speed & Distance",
+    "difficulty": "Easy",
+    "prompt": "A train 180 meters long crosses a signal pole in 9 seconds. What is its speed in km/h?",
+    "options": [
+      "54 km/h",
+      "60 km/h",
+      "72 km/h",
+      "80 km/h"
+    ],
+    "correctIndex": 2,
+    "formula": "Speed (km/h) = Speed (m/s) × (18 / 5)",
+    "hint": "First divide distance by time to get m/s, then convert to km/h.",
+    "steps": [
+      "Distance covered to pass a pole = train length = 180 m.",
+      "Speed = 180 / 9 = 20 m/s.",
+      "Convert to km/h: 20 × (18 / 5) = 4 × 18 = 72 km/h."
+    ],
+    "shortcut": "10 m/s = 36 km/h, so 20 m/s = 72 km/h."
+  },
+  {
+    "id": "q04",
+    "category": "Quantitative",
+    "topic": "Ratios",
+    "difficulty": "Easy",
+    "prompt": "Two services share 160 GB of RAM in the ratio 3 : 5. How much RAM does the larger service get?",
+    "options": [
+      "60 GB",
+      "80 GB",
+      "96 GB",
+      "100 GB"
+    ],
+    "correctIndex": 3,
+    "formula": "Part = (Ratio share / Sum of ratios) × Total",
+    "hint": "There are 3 + 5 = 8 equal parts in total.",
+    "steps": [
+      "Sum of ratio parts = 3 + 5 = 8.",
+      "Value of 1 part = 160 / 8 = 20 GB.",
+      "Larger service gets 5 parts = 5 × 20 = 100 GB."
+    ],
+    "shortcut": "160 / 8 = 20, then 20 × 5 = 100 GB."
+  },
+  {
+    "id": "q05",
+    "category": "Quantitative",
+    "topic": "Profit & Loss",
+    "difficulty": "Easy",
+    "prompt": "An item bought for ₹800 is sold for ₹960. What is the profit percentage?",
+    "options": [
+      "16%",
+      "18%",
+      "20%",
+      "25%"
+    ],
+    "correctIndex": 2,
+    "formula": "Profit % = [(SP − CP) / CP] × 100",
+    "hint": "Profit % is always calculated on the Cost Price (₹800).",
+    "steps": [
+      "Profit = Selling Price − Cost Price = 960 − 800 = ₹160.",
+      "Profit % = (160 / 800) × 100.",
+      "160 / 800 = 1/5 = 20%."
+    ],
+    "shortcut": "10% of 800 is 80, so ₹160 is exactly 20%."
+  },
+  {
+    "id": "q06",
+    "category": "Quantitative",
+    "topic": "Probability",
+    "difficulty": "Medium",
+    "prompt": "Two fair six-sided dice are rolled together. What is the probability that the sum is 7?",
+    "options": [
+      "1/12",
+      "1/9",
+      "1/6",
+      "5/36"
+    ],
+    "correctIndex": 2,
+    "formula": "P(Event) = Favorable outcomes / Total outcomes",
+    "hint": "List the pairs that add to 7: (1,6), (2,5), ...",
+    "steps": [
+      "Total possible outcomes = 6 × 6 = 36.",
+      "Favorable pairs summing to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 pairs.",
+      "P(sum = 7) = 6 / 36 = 1/6."
+    ],
+    "shortcut": "For every face on die 1, exactly 1 face on die 2 completes 7 → 1/6."
+  },
+  {
+    "id": "q07",
+    "category": "Quantitative",
+    "topic": "Averages",
+    "difficulty": "Easy",
+    "prompt": "The average response time of 5 endpoints is 24 ms. After removing one outlier, the average of the remaining 4 is 20 ms. What was the outlier's response time?",
+    "options": [
+      "36 ms",
+      "40 ms",
+      "44 ms",
+      "48 ms"
+    ],
+    "correctIndex": 1,
+    "formula": "Sum = Average × Count",
+    "hint": "Compare total sum of 5 endpoints vs. total sum of 4 endpoints.",
+    "steps": [
+      "Total of 5 endpoints = 24 × 5 = 120 ms.",
+      "Total of remaining 4 = 20 × 4 = 80 ms.",
+      "Removed outlier = 120 − 80 = 40 ms."
+    ],
+    "shortcut": "Each of 4 remaining dropped by 4 ms → 4×4 = 16 ms above old avg 24 → 40 ms."
+  },
+  {
+    "id": "q08",
+    "category": "Quantitative",
+    "topic": "Compound Interest",
+    "difficulty": "Medium",
+    "prompt": "₹10,000 is invested at 10% per annum compounded annually for 2 years. What is the compound interest earned?",
+    "options": [
+      "₹2,000",
+      "₹2,050",
+      "₹2,100",
+      "₹2,200"
+    ],
+    "correctIndex": 2,
+    "formula": "A = P × (1 + r/100)^t,  CI = A − P",
+    "hint": "Year 2 earns 10% on Year 1's interest too.",
+    "steps": [
+      "Year 1 interest = 10% of 10,000 = ₹1,000 → balance = ₹11,000.",
+      "Year 2 interest = 10% of 11,000 = ₹1,100 → balance = ₹12,100.",
+      "Total CI = 12,100 − 10,000 = ₹2,100."
+    ],
+    "shortcut": "Effective 2-year rate at 10% = 10 + 10 + (10×10)/100 = 21% → ₹2,100."
+  },
+  {
+    "id": "q09",
+    "category": "Quantitative",
+    "topic": "Inverse Proportion",
+    "difficulty": "Easy",
+    "prompt": "Six engineers can complete a security audit in 10 days. At the same pace, how many days will 4 engineers take?",
+    "options": [
+      "12 days",
+      "14 days",
+      "15 days",
+      "16 days"
+    ],
+    "correctIndex": 2,
+    "formula": "M₁ × D₁ = M₂ × D₂ (engineer-days stay constant)",
+    "hint": "Total work is 6 × 10 = 60 engineer-days.",
+    "steps": [
+      "Total work = 6 × 10 = 60 engineer-days.",
+      "With 4 engineers: Days = 60 / 4 = 15 days."
+    ],
+    "shortcut": "6/4 = 1.5, so time multiplies by 1.5: 10 × 1.5 = 15."
+  },
+  {
+    "id": "q10",
+    "category": "Quantitative",
+    "topic": "Percentage Change",
+    "difficulty": "Easy",
+    "prompt": "After adding edge caching, median page latency drops from 250 ms to 200 ms. What is the percentage decrease?",
+    "options": [
+      "15%",
+      "20%",
+      "25%",
+      "50%"
+    ],
+    "correctIndex": 1,
+    "formula": "% Decrease = [(Old − New) / Old] × 100",
+    "hint": "Divide the drop (50 ms) by the original value (250 ms).",
+    "steps": [
+      "Latency drop = 250 − 200 = 50 ms.",
+      "% decrease = (50 / 250) × 100 = (1/5) × 100 = 20%."
+    ],
+    "shortcut": "50 is one-fifth of 250 → 20%."
+  },
+  {
+    "id": "q11",
+    "category": "Logical",
+    "topic": "Number Series",
+    "difficulty": "Easy",
+    "prompt": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+    "options": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "correctIndex": 2,
+    "formula": "Inspect first differences between consecutive terms",
+    "hint": "Check how much is added at each step: +4, +6, +8, ...",
+    "steps": [
+      "6 − 2 = 4, 12 − 6 = 6, 20 − 12 = 8, 30 − 20 = 10.",
+      "The difference grows by +2 each step, so the next difference is +12.",
+      "30 + 12 = 42."
+    ],
+    "shortcut": "These are n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6, 6×7 = 42."
+  },
+  {
+    "id": "q12",
+    "category": "Logical",
+    "topic": "Number Series",
+    "difficulty": "Easy",
+    "prompt": "Find the next number in the geometric series: 3, 9, 27, 81, ?",
+    "options": [
+      "162",
+      "216",
+      "243",
+      "324"
+    ],
+    "correctIndex": 2,
+    "formula": "Geometric progression: aₙ = a₁ × r^(n−1)",
+    "hint": "Every term is multiplied by the same constant.",
+    "steps": [
+      "9/3 = 3, 27/9 = 3, 81/27 = 3.",
+      "Common ratio r = 3.",
+      "Next term = 81 × 3 = 243."
+    ],
+    "shortcut": "80×3 + 1×3 = 240 + 3 = 243."
+  },
+  {
+    "id": "q13",
+    "category": "Logical",
+    "topic": "Coding-Decoding",
+    "difficulty": "Easy",
+    "prompt": "In a certain cipher, NODE is written as OPEF. Using the same rule, how is HOST written?",
+    "options": [
+      "IPTU",
+      "GNRQ",
+      "IPST",
+      "JQTV"
+    ],
+    "correctIndex": 0,
+    "formula": "Compare alphabet positions letter by letter",
+    "hint": "Shift each letter forward by 1 step in the alphabet.",
+    "steps": [
+      "N→O (+1), O→P (+1), D→E (+1), E→F (+1).",
+      "Apply +1 to HOST: H→I, O→P, S→T, T→U.",
+      "Result: IPTU."
+    ],
+    "shortcut": "Just check the first and last letters (H→I, T→U) to eliminate options fast."
+  },
+  {
+    "id": "q14",
+    "category": "Logical",
+    "topic": "Direction Sense",
+    "difficulty": "Easy",
+    "prompt": "An engineer walks 4 km North, then turns right and walks 3 km East. What is the shortest distance back to the starting point?",
+    "options": [
+      "5 km",
+      "6 km",
+      "7 km",
+      "4.5 km"
+    ],
+    "correctIndex": 0,
+    "formula": "Shortest distance = √(x² + y²)",
+    "hint": "North and East form a right angle — think Pythagoras.",
+    "steps": [
+      "Vertical displacement = 4 km; horizontal displacement = 3 km.",
+      "Distance = √(4² + 3²) = √(16 + 9) = √25 = 5 km."
+    ],
+    "shortcut": "Classic 3-4-5 Pythagorean triple!"
+  },
+  {
+    "id": "q15",
+    "category": "Logical",
+    "topic": "Ordering & Ranking",
+    "difficulty": "Medium",
+    "prompt": "Five servers A, B, C, D, and E are compared by speed: A is slower than C; C is slower than D; B is faster than D; E is faster than B. Which server is the fastest?",
+    "options": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "correctIndex": 3,
+    "formula": "Chain inequalities in one direction (< or >)",
+    "hint": "Write everything using '<' (slower than) and connect the chain.",
+    "steps": [
+      "A < C and C < D gives A < C < D.",
+      "B > D means D < B, giving A < C < D < B.",
+      "E > B means B < E, giving A < C < D < B < E.",
+      "Fastest server is E."
+    ],
+    "shortcut": "Any node that never appears on the 'slower' side is a candidate fastest — only E qualifies."
+  },
+  {
+    "id": "q16",
+    "category": "Logical",
+    "topic": "Syllogisms",
+    "difficulty": "Medium",
+    "prompt": "Statements: (1) All containers run Linux. (2) Some production apps are containers. Which conclusion MUST follow?",
+    "options": [
+      "All Linux apps are containers.",
+      "Some production apps run Linux.",
+      "No production app runs Windows.",
+      "All production apps run Linux."
+    ],
+    "correctIndex": 1,
+    "formula": "All C are L + Some P are C ⇒ Some P are L",
+    "hint": "Draw overlapping circles: P overlaps C, and C sits completely inside L.",
+    "steps": [
+      "Since all containers (C) lie inside Linux (L), any overlap with C is also inside L.",
+      "Some production apps (P) belong to C, so those same apps definitely run Linux (L).",
+      "We know nothing about the rest of P or all of L."
+    ],
+    "shortcut": "Eliminate overly broad words like 'All' or 'No' unless directly stated.",
+    "optionNotes": [
+      "Reversed logic: all containers are Linux, not all Linux apps are containers.",
+      "Correct: the subset of prod apps that are containers must run Linux.",
+      "Windows isn't mentioned in either statement — cannot be concluded.",
+      "Too strong: non-container prod apps might run another OS."
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "Logical",
+    "topic": "Odd One Out",
+    "difficulty": "Easy",
+    "prompt": "Which number does NOT belong in this group: 2, 3, 5, 7, 11, 15, 17?",
+    "options": [
+      "2",
+      "7",
+      "15",
+      "17"
+    ],
+    "correctIndex": 2,
+    "formula": "Check primality before checking parity",
+    "hint": "Count how many numbers are prime vs. composite.",
+    "steps": [
+      "2, 3, 5, 7, 11, and 17 are all prime numbers (only divisible by 1 and themselves).",
+      "15 = 3 × 5, so 15 is composite — the odd one out."
+    ],
+    "shortcut": "When 2 is listed with odd primes, suspect a prime-number pattern."
+  },
+  {
+    "id": "q18",
+    "category": "Logical",
+    "topic": "Blood Relations",
+    "difficulty": "Easy",
+    "prompt": "A is B's brother. C is A's mother. D is C's father. How is D related to B?",
+    "options": [
+      "Father",
+      "Uncle",
+      "Maternal Grandfather",
+      "Brother"
+    ],
+    "correctIndex": 2,
+    "formula": "Trace generation levels step by step",
+    "hint": "If C is A's mother and A is B's brother, C is also B's mother.",
+    "steps": [
+      "A and B are siblings, so C is B's mother.",
+      "D is C's father (mother's father).",
+      "Therefore D is B's maternal grandfather."
+    ],
+    "shortcut": "Mother's father = maternal grandfather regardless of B's gender."
+  },
+  {
+    "id": "q19",
+    "category": "Data & Verbal",
+    "topic": "Data Interpretation",
+    "difficulty": "Easy",
+    "prompt": "API traffic logs show: Mon 12k, Tue 15k, Wed 18k, Thu 15k requests. If 2% of all requests returned 5xx errors, how many errors occurred in total?",
+    "options": [
+      "600",
+      "900",
+      "1,200",
+      "1,500"
+    ],
+    "correctIndex": 2,
+    "formula": "Total errors = (Error % / 100) × Sum of requests",
+    "hint": "Sum all four days first: 12k + 15k + 18k + 15k.",
+    "steps": [
+      "Total requests = 12,000 + 15,000 + 18,000 + 15,000 = 60,000.",
+      "1% of 60,000 = 600.",
+      "2% of 60,000 = 1,200 errors."
+    ],
+    "shortcut": "Pair 12k+18k=30k and 15k+15k=30k → 60k total, ×2% = 1,200."
+  },
+  {
+    "id": "q20",
+    "category": "Data & Verbal",
+    "topic": "Growth Rate",
+    "difficulty": "Medium",
+    "prompt": "Log storage usage grows from 40 GB in Month 1 to 50 GB in Month 2, and 62.5 GB in Month 3. What is the constant monthly growth rate?",
+    "options": [
+      "15%",
+      "20%",
+      "25%",
+      "30%"
+    ],
+    "correctIndex": 2,
+    "formula": "Growth % = [(Current − Previous) / Previous] × 100",
+    "hint": "Check Month 1 → Month 2 first, then verify Month 2 → Month 3.",
+    "steps": [
+      "Month 1 → Month 2: (50 − 40) / 40 = 10 / 40 = 0.25 = 25%.",
+      "Verify Month 2 → Month 3: 50 × 1.25 = 62.5 GB (matches!).",
+      "Monthly growth rate = 25%."
+    ],
+    "shortcut": "40 → 50 adds 10, which is exactly a quarter (25%) of 40."
+  },
+  {
+    "id": "q21",
+    "category": "Data & Verbal",
+    "topic": "Proportions",
+    "difficulty": "Easy",
+    "prompt": "During a shift, a support team resolves 45 P3 tickets and 15 P2 tickets. What percentage of resolved tickets were P2?",
+    "options": [
+      "20%",
+      "25%",
+      "30%",
+      "33.3%"
+    ],
+    "correctIndex": 1,
+    "formula": "Share % = (Part / Whole) × 100",
+    "hint": "Do not divide 15 by 45 — use the total tickets (45 + 15).",
+    "steps": [
+      "Total resolved tickets = 45 + 15 = 60.",
+      "P2 share = 15 / 60 = 1/4 = 25%."
+    ],
+    "shortcut": "3 : 1 ratio means the smaller part is 1 out of 4 = 25%."
+  },
+  {
+    "id": "q22",
+    "category": "Data & Verbal",
+    "topic": "Incident Communication",
+    "difficulty": "Easy",
+    "prompt": "Which statement is the best blameless Root Cause Analysis (RCA) summary for a customer-facing outage?",
+    "options": [
+      "The intern pushed a bad config and broke login for everyone.",
+      "A malformed /health route caused ALB targets to fail; rollback restored traffic in 65s with 0 dropped requests. Added pre-deploy validation.",
+      "Login stopped working briefly but it is fine now.",
+      "The server crashed mysteriously due to cloud issues."
+    ],
+    "correctIndex": 1,
+    "formula": "Good RCA = Cause + Impact + Recovery + Preventive Action (blameless)",
+    "hint": "Pick the summary that is factual, measurable, blameless, and includes a fix.",
+    "steps": [
+      "Option A blames an individual rather than a missing safeguard.",
+      "Options C and D are vague and omit cause, duration, and prevention.",
+      "Option B states the technical cause, recovery metric, and preventive control cleanly."
+    ],
+    "shortcut": "Look for: cause + metric + prevention + zero blame.",
+    "optionNotes": [
+      "Blaming an individual hides missing safeguards and violates blameless RCA.",
+      "Correct: states cause, recovery metric, impact, and preventive fix.",
+      "Too vague — omits root cause, duration, and follow-up prevention.",
+      "Blaming 'cloud issues' skips actionable engineering details."
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "Data & Verbal",
+    "topic": "Technical Vocabulary",
+    "difficulty": "Easy",
+    "prompt": "A deployment script that produces the exact same end state whether you run it once or ten times is called:",
+    "options": [
+      "Ephemeral",
+      "Idempotent",
+      "Asynchronous",
+      "Polymorphic"
+    ],
+    "correctIndex": 1,
+    "formula": "f(f(x)) = f(x) → Idempotent",
+    "hint": "Terraform, Ansible, and safe Bash bootstrap scripts aim for this property.",
+    "steps": [
+      "Ephemeral means short-lived (like temporary containers).",
+      "Asynchronous means non-blocking execution.",
+      "Idempotent means repeating an operation yields the same safe state without side effects."
+    ],
+    "shortcut": "Think HTTP PUT/DELETE and Terraform apply: 'safe to re-run' = idempotent.",
+    "optionNotes": [
+      "Ephemeral means temporary/short-lived, like disposable containers.",
+      "Correct: repeating an idempotent operation preserves the same safe end state.",
+      "Asynchronous means work runs without blocking the caller.",
+      "Polymorphic describes code/objects supporting multiple types or shapes."
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "Ops & Cloud",
+    "topic": "CIDR Subnetting",
+    "difficulty": "Medium",
+    "prompt": "In standard IPv4 networking (outside AWS's extra 3 reserved IPs), how many usable host addresses are in a /26 subnet?",
+    "options": [
+      "30",
+      "62",
+      "64",
+      "126"
+    ],
+    "correctIndex": 1,
+    "formula": "Usable hosts = 2^(32 − prefix) − 2",
+    "hint": "Subtract the network address and broadcast address from 2^6.",
+    "steps": [
+      "Host bits = 32 − 26 = 6.",
+      "Total addresses = 2^6 = 64.",
+      "Subtract 2 (network + broadcast): 64 − 2 = 62 usable hosts. (Note: AWS VPC reserves 5, leaving 59.)"
+    ],
+    "shortcut": "/24=256, /25=128, /26=64 total → 62 usable.",
+    "optionNotes": [
+      "30 usable hosts belongs to a /27 subnet (32 − 2).",
+      "Correct: 2^6 − 2 = 62 usable IPv4 hosts (AWS VPC reserves 5 → 59).",
+      "64 is total addresses before subtracting network and broadcast.",
+      "126 usable hosts belongs to a /25 subnet (128 − 2)."
+    ],
+    "docLabel": "AWS VPC Subnet Sizing",
+    "docUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+  },
+  {
+    "id": "q25",
+    "category": "Ops & Cloud",
+    "topic": "CIDR Subnetting",
+    "difficulty": "Medium",
+    "prompt": "How many usable host IPv4 addresses are available in a standard /28 subnet?",
+    "options": [
+      "12",
+      "14",
+      "16",
+      "30"
+    ],
+    "correctIndex": 1,
+    "formula": "Usable hosts = 2^(32 − prefix) − 2",
+    "hint": "32 − 28 = 4 host bits.",
+    "steps": [
+      "Host bits = 32 − 28 = 4.",
+      "Total addresses = 2^4 = 16.",
+      "Usable hosts = 16 − 2 = 14."
+    ],
+    "shortcut": "Every +1 to CIDR halves the block: /26→64, /27→32, /28→16 total (14 usable).",
+    "optionNotes": [
+      "Too small: /28 has 16 total addresses, minus 2 = 14.",
+      "Correct: 2^(32−28) − 2 = 14 usable hosts (AWS VPC leaves 11).",
+      "16 is total addresses including network and broadcast.",
+      "30 usable hosts is a /27 subnet."
+    ],
+    "docLabel": "AWS VPC Subnet Sizing",
+    "docUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+  },
+  {
+    "id": "q26",
+    "category": "Ops & Cloud",
+    "topic": "SLA Error Budget",
+    "difficulty": "Medium",
+    "prompt": "A service promises 99.9% uptime over a 30-day month (43,200 minutes). What is the maximum allowed downtime?",
+    "options": [
+      "4.32 minutes",
+      "21.6 minutes",
+      "43.2 minutes",
+      "72 minutes"
+    ],
+    "correctIndex": 2,
+    "formula": "Allowed downtime = (100% − SLA%) × Total minutes",
+    "hint": "0.1% is 0.001 — shift the decimal 3 places left.",
+    "steps": [
+      "Downtime budget = 100% − 99.9% = 0.1% = 0.001.",
+      "30 days × 24 hours × 60 minutes = 43,200 minutes.",
+      "0.001 × 43,200 = 43.2 minutes."
+    ],
+    "shortcut": "Memorize 'three nines' ≈ 43.2 min/month; 'four nines' (99.99%) ≈ 4.32 min/month.",
+    "optionNotes": [
+      "4.32 min is four nines (99.99%) over 30 days, not 99.9%.",
+      "21.6 min is half the budget (99.95%).",
+      "Correct: 0.001 × 43,200 min = 43.2 min/month.",
+      "72 min is ~99.83% uptime — well past the 99.9% limit."
+    ],
+    "docLabel": "Google SRE Error Budgets",
+    "docUrl": "https://sre.google/workbook/implementing-slos/"
+  },
+  {
+    "id": "q27",
+    "category": "Ops & Cloud",
+    "topic": "MTTR Calculation",
+    "difficulty": "Easy",
+    "prompt": "Three P2 incidents were resolved in 15 min, 25 min, and 50 min. What is the Mean Time to Recover (MTTR)?",
+    "options": [
+      "25 minutes",
+      "30 minutes",
+      "35 minutes",
+      "45 minutes"
+    ],
+    "correctIndex": 1,
+    "formula": "MTTR = Total recovery time / Number of incidents",
+    "hint": "Add the three durations and divide by 3.",
+    "steps": [
+      "Total recovery time = 15 + 25 + 50 = 90 minutes.",
+      "Number of incidents = 3.",
+      "MTTR = 90 / 3 = 30 minutes."
+    ],
+    "shortcut": "15+25=40, 40+50=90, 90÷3=30.",
+    "optionNotes": [
+      "25 min is the median duration, not the mean (MTTR).",
+      "Correct: (15 + 25 + 50) / 3 = 30 min MTTR.",
+      "35 min mis-adds the incident total (would require 105 min).",
+      "45 min ignores the 15-min fast recovery."
+    ],
+    "docLabel": "Atlassian Incident Metrics (MTTR)",
+    "docUrl": "https://www.atlassian.com/incident-management/kpis/common-metrics"
+  },
+  {
+    "id": "q28",
+    "category": "Ops & Cloud",
+    "topic": "HTTP Status Codes",
+    "difficulty": "Easy",
+    "prompt": "Which HTTP status code specifically indicates that a reverse proxy or load balancer received an invalid response from an upstream server?",
+    "options": [
+      "500 Internal Server Error",
+      "502 Bad Gateway",
+      "503 Service Unavailable",
+      "504 Gateway Timeout"
+    ],
+    "correctIndex": 1,
+    "formula": "502 = bad response; 503 = unavailable/overloaded; 504 = timed out",
+    "hint": "Distinguish between 'no reply in time' (504) vs. 'broken/invalid reply' (502).",
+    "steps": [
+      "500 originates from the app itself throwing an unhandled error.",
+      "503 means the upstream is overloaded or in maintenance.",
+      "504 means the upstream didn't reply before the timeout.",
+      "502 Bad Gateway means the proxy received an invalid/dropped response from upstream."
+    ],
+    "shortcut": "502 = Bad response from upstream; 504 = Timeout waiting on upstream.",
+    "optionNotes": [
+      "500 means the application server itself threw an unhandled error.",
+      "Correct: proxy/load balancer got an invalid or dropped upstream response.",
+      "503 means the server is temporarily overloaded or in maintenance.",
+      "504 means upstream did not answer before the gateway timeout."
+    ],
+    "docLabel": "MDN HTTP 502 Bad Gateway",
+    "docUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502"
+  },
+  {
+    "id": "q29",
+    "category": "Ops & Cloud",
+    "topic": "Standard Ports",
+    "difficulty": "Easy",
+    "prompt": "Which sequence correctly matches the default TCP ports for SSH, HTTPS, and MySQL?",
+    "options": [
+      "22, 80, 5432",
+      "22, 443, 3306",
+      "23, 443, 3306",
+      "22, 443, 6379"
+    ],
+    "correctIndex": 1,
+    "formula": "SSH=22 | HTTP=80 | HTTPS=443 | MySQL=3306 | Postgres=5432 | Redis=6379",
+    "hint": "Port 5432 is PostgreSQL and 23 is Telnet.",
+    "steps": [
+      "SSH uses TCP 22 (Telnet uses 23).",
+      "HTTPS uses TCP 443 (HTTP uses 80).",
+      "MySQL uses TCP 3306 (PostgreSQL=5432, Redis=6379)."
+    ],
+    "shortcut": "Remember 22-443-3306 — you already trace 3306 in your AWS RDS stack!",
+    "optionNotes": [
+      "80 is plain HTTP and 5432 is PostgreSQL.",
+      "Correct: SSH=22, HTTPS=443, MySQL=3306.",
+      "23 is unencrypted Telnet, not SSH.",
+      "6379 is Redis, not MySQL."
+    ],
+    "docLabel": "IANA Service Name & Port Registry",
+    "docUrl": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+  },
+  {
+    "id": "q30",
+    "category": "Ops & Cloud",
+    "topic": "Disk Capacity Math",
+    "difficulty": "Easy",
+    "prompt": "A 100 GB root volume is 85% full. Automated journald vacuuming and log cleanup free 43 GB. What is the new disk usage percentage?",
+    "options": [
+      "38%",
+      "42%",
+      "48%",
+      "52%"
+    ],
+    "correctIndex": 1,
+    "formula": "New % = [(Used − Freed) / Total] × 100",
+    "hint": "On a 100 GB disk, 85% equals 85 GB used.",
+    "steps": [
+      "Current used space = 85% of 100 GB = 85 GB.",
+      "After freeing 43 GB: 85 − 43 = 42 GB used.",
+      "New usage = (42 / 100) × 100 = 42%."
+    ],
+    "shortcut": "When capacity is 100 GB, GB and % are 1:1 → 85 − 43 = 42%.",
+    "optionNotes": [
+      "Check subtraction: 85 − 43 = 42, not 38.",
+      "Correct: 85 GB − 43 GB = 42 GB used on a 100 GB disk (42%).",
+      "48% subtracts only 37 GB.",
+      "52% subtracts only 33 GB."
+    ],
+    "docLabel": "systemd journalctl --vacuum",
+    "docUrl": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+  }
+]

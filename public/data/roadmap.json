@@ -1,0 +1,104 @@
+{
+  "rotation": [
+    { "dayIndex": 0, "dayName": "Mon", "kind": "lesson", "label": "3-Min Concept", "minutes": 3, "xp": 30, "tone": "sky", "summary": "Read one crisp concept card & answer 1 quick check." },
+    { "dayIndex": 1, "dayName": "Tue", "kind": "aptitude", "label": "Aptitude Sprint", "minutes": 5, "xp": 40, "tone": "amber", "summary": "3 bite-sized aptitude questions with step-by-step tricks." },
+    { "dayIndex": 2, "dayName": "Wed", "kind": "bash", "label": "Mini Bash Step", "minutes": 10, "xp": 45, "tone": "emerald", "summary": "One small Bash/CLI step from this week's mini-project." },
+    { "dayIndex": 3, "dayName": "Thu", "kind": "sql", "label": "Live SQL", "minutes": 8, "xp": 50, "tone": "amber", "summary": "Write a real SQL query and verify live table output." },
+    { "dayIndex": 4, "dayName": "Fri", "kind": "python", "label": "Mini Python Step", "minutes": 12, "xp": 50, "tone": "violet", "summary": "One focused Python step — small, testable, zero pressure." },
+    { "dayIndex": 5, "dayName": "Sat", "kind": "project-wrap", "label": "Ship Check-In", "minutes": 15, "xp": 60, "tone": "orange", "summary": "Test & tick off this week's small project deliverables." },
+    { "dayIndex": 6, "dayName": "Sun", "kind": "recap", "label": "Light Recap & Chest", "minutes": 2, "xp": 25, "tone": "rose", "summary": "Easy rest-day check-in: claim your weekly streak reward!" }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Week 1 · Diagnostics & Core Rhythm",
+      "theme": "Build your daily streak with fast network/HTTP checks and basic CLI hygiene.",
+      "days": [
+        { "day": 1, "kind": "lesson", "title": "Core Concept #1", "minutes": 3, "xp": 30 },
+        { "day": 2, "kind": "aptitude", "title": "Quant & Logic Warmup (3 Qs)", "minutes": 5, "xp": 40 },
+        { "day": 3, "kind": "bash", "title": "Bash: DNS & HTTP Triage", "minutes": 8, "xp": 45 },
+        { "day": 4, "kind": "sql", "title": "SQL: Filter Unhealthy Servers", "minutes": 8, "xp": 50 },
+        { "day": 5, "kind": "python", "title": "Python: Write MTTR Function", "minutes": 10, "xp": 50 },
+        { "day": 6, "kind": "project-wrap", "title": "Verify & Ship Week 1 Mini-Project", "minutes": 15, "xp": 60 },
+        { "day": 7, "kind": "recap", "title": "Sunday Recap + Bonus Chest", "minutes": 2, "xp": 25 }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Week 2 · Logs, Patterns & Reliability",
+      "theme": "Move from raw requests to structured Python log analysis, queries, and alert hygiene.",
+      "days": [
+        { "day": 8, "kind": "lesson", "title": "Core Concept #2", "minutes": 3, "xp": 30 },
+        { "day": 9, "kind": "aptitude", "title": "Speed, Time & Work (3 Qs)", "minutes": 5, "xp": 40 },
+        { "day": 10, "kind": "bash", "title": "Bash: Filter nginx Errors", "minutes": 8, "xp": 45 },
+        { "day": 11, "kind": "sql", "title": "SQL: Slowest HTTP Requests", "minutes": 8, "xp": 50 },
+        { "day": 12, "kind": "python", "title": "Python: 5xx Error Rate", "minutes": 10, "xp": 50 },
+        { "day": 13, "kind": "project-wrap", "title": "Verify & Ship Week 2 Mini-Project", "minutes": 15, "xp": 60 },
+        { "day": 14, "kind": "recap", "title": "Sunday Recap + Bonus Chest", "minutes": 2, "xp": 25 }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Week 3 · Linux Guardrails & Automation",
+      "theme": "Automate checks safely with dry-run flags, systemd habits, and error trapping.",
+      "days": [
+        { "day": 15, "kind": "lesson", "title": "Core Concept #3", "minutes": 3, "xp": 30 },
+        { "day": 16, "kind": "aptitude", "title": "Data Interpretation (3 Qs)", "minutes": 5, "xp": 40 },
+        { "day": 17, "kind": "bash", "title": "Bash: Listening Ports (ss)", "minutes": 8, "xp": 45 },
+        { "day": 18, "kind": "sql", "title": "SQL: Incidents by Severity", "minutes": 8, "xp": 50 },
+        { "day": 19, "kind": "python", "title": "Python: Redact Bearer Tokens", "minutes": 10, "xp": 50 },
+        { "day": 20, "kind": "project-wrap", "title": "Verify & Ship Week 3 Mini-Project", "minutes": 15, "xp": 60 },
+        { "day": 21, "kind": "recap", "title": "Sunday Recap + Bonus Chest", "minutes": 2, "xp": 25 }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Week 4 · Reporting, Tests & Polish",
+      "theme": "Turn raw telemetry into clean RCAs, handovers, repro packs, or K8s validators.",
+      "days": [
+        { "day": 22, "kind": "lesson", "title": "Interview Drill Card", "minutes": 4, "xp": 30 },
+        { "day": 23, "kind": "aptitude", "title": "Probability & Interest (3 Qs)", "minutes": 5, "xp": 40 },
+        { "day": 24, "kind": "bash", "title": "Bash: Disk & Inode Check", "minutes": 8, "xp": 45 },
+        { "day": 25, "kind": "sql", "title": "SQL: JOIN & HAVING Incidents", "minutes": 10, "xp": 55 },
+        { "day": 26, "kind": "sql", "title": "SQL: Composite Index + EXPLAIN", "minutes": 10, "xp": 60 },
+        { "day": 27, "kind": "project-wrap", "title": "Verify & Ship Week 4 Mini-Project", "minutes": 15, "xp": 60 },
+        { "day": 28, "kind": "recap", "title": "Month-1 Milestone Review", "minutes": 5, "xp": 40 }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Month 1 Capstone · Consolidate & Ship",
+      "theme": "Combine Weeks 1–4 into one flagship portfolio project — zero new theory, just assembly & proof!",
+      "days": [
+        { "day": 29, "kind": "capstone-step", "title": "Wire W1–W4 Behind One CLI", "minutes": 20, "xp": 80 },
+        { "day": 30, "kind": "capstone-ship", "title": "README, Proof Output & Resume Bullet", "minutes": 20, "xp": 120 }
+      ]
+    }
+  ],
+  "futureMonths": [
+    {
+      "month": 2,
+      "title": "Cloud Labs & Deepening Gaps",
+      "status": "Up Next",
+      "summary": "4 more weekly labs focused on hands-on AWS Free Tier / k3s / Terraform drift, live troubleshooting timers, and harder aptitude sets.",
+      "milestones": [
+        "Build a reproducible broken-service sandbox in Podman",
+        "Complete 2 mock incident response drills with timed RCAs",
+        "Target 85%+ accuracy on timed placement aptitude sets",
+        "Ship Month-2 Capstone on GitHub with architecture diagram"
+      ]
+    },
+    {
+      "month": 3,
+      "title": "Interview Readiness & Applications",
+      "status": "Goal Month",
+      "summary": "Convert your 2 shipped capstones + daily consistency into interviews and offers.",
+      "milestones": [
+        "Update resume bullets with measured results from Capstones 1 & 2",
+        "Run 12 mock behavioral + technical troubleshooting answers",
+        "Apply to 3–5 targeted roles/week (Cloud Support, NOC, Jr. DevOps, App Support)",
+        "Track follow-ups and referrals weekly"
+      ]
+    }
+  ]
+}
